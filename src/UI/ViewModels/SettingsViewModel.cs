@@ -7,87 +7,87 @@ using Playnite.SDK;
 using Playnite.SDK.Data;
 using Playnite.SDK.Models;
 
-namespace DynamicThemeColor.UI.ViewModels {
-    public class SettingsViewModel : ObservableObject, ISettings {
-        public GeneralSettingsViewModel General { get; }
-        public SchemeSettingsViewModel Schemes { get; }
-        public FilterSettingsViewModel Filters { get; }
-        public AdvancedSettingsViewModel Advanced { get; }
+namespace DynamicThemeColor.UI.ViewModels;
 
-        private AddonSettings EditingClone { get; set; }
-        private AddonSettings Settings {
-            get => addon.AddonSettings;
-            set => addon.AddonSettings = value;
-        }
+public class SettingsViewModel : ObservableObject, ISettings {
+    public GeneralSettingsViewModel General { get; }
+    public SchemeSettingsViewModel Schemes { get; }
+    public FilterSettingsViewModel Filters { get; }
+    public AdvancedSettingsViewModel Advanced { get; }
 
-        private readonly ILogger logger = LogManager.GetLogger();
-        private readonly Addon addon;
+    private AddonSettings EditingClone { get; set; }
+    private AddonSettings Settings {
+        get => addon.AddonSettings;
+        set => addon.AddonSettings = value;
+    }
 
-        public SettingsViewModel(Addon addon) {
-            this.addon = addon;
+    private readonly ILogger logger = LogManager.GetLogger();
+    private readonly Addon addon;
 
-            General = new GeneralSettingsViewModel(addon);
-            Schemes = new SchemeSettingsViewModel(addon);
-            Filters = new FilterSettingsViewModel(addon);
-            Advanced = new AdvancedSettingsViewModel(addon, this, Filters);
-        }
+    public SettingsViewModel(Addon addon) {
+        this.addon = addon;
 
-        public void BeginEdit() {
-            logger.Debug("Settings editing session started (BeginEdit). Creating editing clone.");
-            EditingClone = Serialization.GetClone(Settings);
+        General = new GeneralSettingsViewModel(addon);
+        Schemes = new SchemeSettingsViewModel(addon);
+        Filters = new FilterSettingsViewModel(addon);
+        Advanced = new AdvancedSettingsViewModel(addon, this, Filters);
+    }
 
-            General.BeginEdit();
-            Schemes.BeginEdit();
-            Filters.BeginEdit();
-            Advanced.BeginEdit();
-        }
+    public void BeginEdit() {
+        logger.Debug("Settings editing session started (BeginEdit). Creating editing clone.");
+        EditingClone = Serialization.GetClone(Settings);
 
-        public void CancelEdit() {
-            logger.Debug("Settings editing session cancelled (CancelEdit). Reverting changes.");
+        General.BeginEdit();
+        Schemes.BeginEdit();
+        Filters.BeginEdit();
+        Advanced.BeginEdit();
+    }
 
-            General.CancelEdit();
-            Schemes.CancelEdit();
-            Filters.CancelEdit();
-            Advanced.CancelEdit();
+    public void CancelEdit() {
+        logger.Debug("Settings editing session cancelled (CancelEdit). Reverting changes.");
 
-            Settings = EditingClone;
-        }
+        General.CancelEdit();
+        Schemes.CancelEdit();
+        Filters.CancelEdit();
+        Advanced.CancelEdit();
 
-        public void EndEdit() {
-            logger.Debug("Settings editing session committed (EndEdit). Saving settings and refreshing SchemeEngine.");
+        Settings = EditingClone;
+    }
 
-            General.EndEdit();
-            Schemes.EndEdit();
-            Filters.EndEdit();
-            Advanced.EndEdit();
+    public void EndEdit() {
+        logger.Debug("Settings editing session committed (EndEdit). Saving settings and refreshing SchemeEngine.");
 
-            EndEditRefresh();
-        }
+        General.EndEdit();
+        Schemes.EndEdit();
+        Filters.EndEdit();
+        Advanced.EndEdit();
 
-        public void EndEditRefresh() {
-            addon.SavePluginSettings(Settings);
-            addon.SchemeEngine.RefreshBrushes();
+        EndEditRefresh();
+    }
 
-            Game currentGame = addon.PlayniteApi.MainView.SelectedGames?.FirstOrDefault();
-            FilterRegistry.ClearFilterCaches();
-            addon.ThemingEngine.PaletteCache.Clear();
-            addon.ThemingEngine.UnapplyPalette();
-            addon.ThemingEngine.ApplyPalette(currentGame);
-        }
+    public void EndEditRefresh() {
+        addon.SavePluginSettings(Settings);
+        addon.SchemeEngine.RefreshBrushes();
 
-        public bool VerifySettings(out List<string> errors) {
-            bool result = General.VerifySettings(out List<string> generalErrors);
-            errors = generalErrors.ToList();
+        Game currentGame = addon.PlayniteApi.MainView.SelectedGames?.FirstOrDefault();
+        FilterRegistry.ClearFilterCaches();
+        addon.ThemingEngine.PaletteCache.Clear();
+        addon.ThemingEngine.UnapplyPalette();
+        addon.ThemingEngine.ApplyPalette(currentGame);
+    }
 
-            if (!Schemes.VerifySettings(out List<string> schemeErrors)) result = false;
-            errors.AddRange(schemeErrors);
+    public bool VerifySettings(out List<string> errors) {
+        bool result = General.VerifySettings(out List<string> generalErrors);
+        errors = [.. generalErrors];
 
-            if (!Filters.VerifySettings(out List<string> filerErrors)) result = false;
-            errors.AddRange(filerErrors);
+        if (!Schemes.VerifySettings(out List<string> schemeErrors)) result = false;
+        errors.AddRange(schemeErrors);
 
-            if (!Advanced.VerifySettings(out List<string> advancedErrors)) result = false;
-            errors.AddRange(advancedErrors);
-            return result;
-        }
+        if (!Filters.VerifySettings(out List<string> filerErrors)) result = false;
+        errors.AddRange(filerErrors);
+
+        if (!Advanced.VerifySettings(out List<string> advancedErrors)) result = false;
+        errors.AddRange(advancedErrors);
+        return result;
     }
 }

@@ -5,38 +5,38 @@ using DynamicThemeColor.Utils;
 using MaterialColorUtilities.Palettes;
 using Playnite.SDK;
 
-namespace DynamicThemeColor.UI.ViewModels.SettingsTabs {
-    public class GeneralSettingsViewModel : ObservableObject, ISettings {
-        public Array AvailableStyles { get; } = Enum.GetValues(typeof(Style));
-        public RelayCommand PickColorCommand { get; }
+namespace DynamicThemeColor.UI.ViewModels.SettingsTabs;
 
-        public AddonSettings Settings => addon.AddonSettings;
+public class GeneralSettingsViewModel : ObservableObject, ISettings {
+    public Array AvailableStyles { get; } = Enum.GetValues(typeof(Style));
+    public RelayCommand PickColorCommand { get; }
 
-        private readonly Addon addon;
+    public AddonSettings Settings => addon.AddonSettings;
 
-        public GeneralSettingsViewModel(Addon addon) {
-            this.addon = addon;
+    private readonly Addon addon;
 
-            PickColorCommand = new RelayCommand(ExecuteColorPicker);
-        }
+    public GeneralSettingsViewModel(Addon addon) {
+        this.addon = addon;
 
-        public void BeginEdit() {
-        }
+        PickColorCommand = new RelayCommand(ExecuteColorPicker);
+    }
 
-        public void EndEdit() {
-        }
+    public void BeginEdit() {
+    }
 
-        public void CancelEdit() {
-        }
+    public void EndEdit() {
+    }
 
-        public bool VerifySettings(out List<string> errors) {
-            errors = new List<string>();
-            return true;
-        }
+    public void CancelEdit() {
+    }
 
-        private void ExecuteColorPicker() {
-            if (!ColorPicker.ExecutePickColor(out string color, defaultColor: Settings.FallbackSeedColor)) return;
-            Settings.FallbackSeedColor = color;
-        }
+    public bool VerifySettings(out List<string> errors) {
+        errors = [];
+        return true;
+    }
+
+    private void ExecuteColorPicker() {
+        if (!ColorPicker.ExecutePickColor(out string color, defaultColor: Settings.FallbackSeedColor)) return;
+        Settings.FallbackSeedColor = color;
     }
 }

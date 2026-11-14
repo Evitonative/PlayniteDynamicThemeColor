@@ -1,5 +1,5 @@
-﻿namespace DynamicThemeColor.Model.Filters {
-    public enum FilterStage {
-        Game, Seed, Palette, Brush,
-    }
+﻿namespace DynamicThemeColor.Model.Filters;
+
+public enum FilterStage {
+    Game, Seed, Palette, Brush,
 }

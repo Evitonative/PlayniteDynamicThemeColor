@@ -1,33 +1,29 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace DynamicThemeColor.Model.Filters {
-    public class FilterConfiguration : ObservableObject {
-        private Guid filterId;
-        public Guid FilterId {
-            get => filterId;
-            set => SetValue(ref filterId, value);
-        }
+namespace DynamicThemeColor.Model.Filters;
 
-        private Guid instanceId;
-        public Guid InstanceId {
-            get => instanceId;
-            set => SetValue(ref instanceId, value);
-        }
+public class FilterConfiguration : ObservableObject {
+    public Guid FilterId {
+        get;
+        set => SetValue(ref field, value);
+    }
 
-        private bool isEnabled = true;
-        public bool IsEnabled {
-            get => isEnabled;
-            set {
-                SetValue(ref isEnabled, value);
-                OnPropertyChanged(string.Empty);
-            }
-        }
+    public Guid InstanceId {
+        get;
+        set => SetValue(ref field, value);
+    }
 
-        private object settings;
-        public object Settings {
-            get => settings;
-            set => SetValue(ref settings, value);
+    public bool IsEnabled {
+        get;
+        set {
+            SetValue(ref field, value);
+            OnPropertyChanged(string.Empty);
         }
+    } = true;
+
+    public object Settings {
+        get;
+        set => SetValue(ref field, value);
     }
 }

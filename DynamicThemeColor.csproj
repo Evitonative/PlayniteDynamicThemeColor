@@ -4,6 +4,7 @@
         <AssemblyName>DynamicThemeColor</AssemblyName>
         <RootNamespace>DynamicThemeColor</RootNamespace>
         <UseWPF>true</UseWPF>
+        <LangVersion>15</LangVersion>
     </PropertyGroup>
 
     <ItemGroup>

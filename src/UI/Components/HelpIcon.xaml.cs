@@ -1,22 +1,21 @@
 ﻿using System.Windows;
 
-namespace DynamicThemeColor.UI.Components {
-    public partial class HelpIcon {
-        public HelpIcon() {
-            InitializeComponent();
-        }
+namespace DynamicThemeColor.UI.Components;
 
-        public static readonly DependencyProperty HelpToolTipProperty =
-            DependencyProperty.Register(
-                nameof(HelpToolTip),
-                typeof(object),
-                typeof(HelpIcon),
-                new PropertyMetadata(null));
+public partial class HelpIcon {
+    public HelpIcon() {
+        InitializeComponent();
+    }
 
-        public object HelpToolTip {
-            get { return GetValue(HelpToolTipProperty); }
-            set { SetValue(HelpToolTipProperty, value); }
-        }
+    public static readonly DependencyProperty HelpToolTipProperty =
+        DependencyProperty.Register(
+            nameof(HelpToolTip),
+            typeof(object),
+            typeof(HelpIcon),
+            new PropertyMetadata(null));
+
+    public object HelpToolTip {
+        get { return GetValue(HelpToolTipProperty); }
+        set { SetValue(HelpToolTipProperty, value); }
     }
 }
-

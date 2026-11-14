@@ -11,7 +11,7 @@ using Playnite.SDK.Models;
 
 namespace DynamicThemeColor.UI.ViewModels.SettingsTabs {
     public class AdvancedSettingsViewModel : ObservableObject, ISettings {
-        public ObservableCollection<CachedGameItemViewModel> CachedGames { get; } = new ObservableCollection<CachedGameItemViewModel>();
+        public ObservableCollection<CachedGameItemViewModel> CachedGames { get; } = [];
         public int CachedGamesCount => addon.ThemingEngine.PaletteCache.Count;
         public bool GamesAreCached => CachedGamesCount > 0;
 
@@ -67,7 +67,7 @@ namespace DynamicThemeColor.UI.ViewModels.SettingsTabs {
         }
 
         public bool VerifySettings(out List<string> errors) {
-            errors = new List<string>();
+            errors = [];
             return true;
         }
 
@@ -152,13 +152,8 @@ namespace DynamicThemeColor.UI.ViewModels.SettingsTabs {
         }
     }
 
-    public class CachedGameItemViewModel {
-        public Guid GameId { get; }
-        public string GameName { get; }
-
-        public CachedGameItemViewModel(Guid gameId, string gameName) {
-            GameId = gameId;
-            GameName = gameName;
-        }
+    public class CachedGameItemViewModel(Guid gameId, string gameName) {
+        public Guid GameId { get; } = gameId;
+        public string GameName { get; } = gameName;
     }
 }

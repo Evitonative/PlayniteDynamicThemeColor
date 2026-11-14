@@ -1,10 +1,7 @@
-﻿using System.Windows.Controls;
+﻿namespace DynamicThemeColor.UI.Views.SettingsTabs;
 
-namespace DynamicThemeColor.UI.Views.SettingsTabs {
-    public partial class FilterSettingsView : UserControl {
-        public FilterSettingsView() {
-            InitializeComponent();
-        }
+public partial class FilterSettingsView {
+    public FilterSettingsView() {
+        InitializeComponent();
     }
 }
-

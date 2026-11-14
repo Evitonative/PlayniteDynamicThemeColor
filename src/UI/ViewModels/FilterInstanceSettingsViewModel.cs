@@ -8,47 +8,46 @@ using DynamicThemeColor.Model.Filters;
 using JetBrains.Annotations;
 using Playnite.SDK;
 
-namespace DynamicThemeColor.UI.ViewModels {
-    public class FilterInstanceSettingsViewModel {
-        public ObservableCollection<FilterInstanceSettingsOptionViewModel> FilterSettingsItems { get; } =
-            new ObservableCollection<FilterInstanceSettingsOptionViewModel>();
+namespace DynamicThemeColor.UI.ViewModels;
 
-        [CanBeNull] public object FilterSettings { get; }
-        public bool IsEnabled { get; set; }
-        public bool HasSettings => FilterSettings != null && FilterSettingsItems.Any();
-        public bool HasNoSettings => !HasSettings;
+public class FilterInstanceSettingsViewModel {
+    public ObservableCollection<FilterInstanceSettingsOptionViewModel> FilterSettingsItems { get; } = [];
 
-        public RelayCommand<Window> SaveCommand { get; }
-        public ICommand ResetAllCommand { get; }
+    [CanBeNull] public object FilterSettings { get; }
+    public bool IsEnabled { get; set; }
+    public bool HasSettings => FilterSettings != null && FilterSettingsItems.Any();
+    public bool HasNoSettings => !HasSettings;
 
-        public FilterInstanceSettingsViewModel([CanBeNull] object editingSettings, FilterConfiguration configuration, FilterStage stage) {
-            FilterSettings = editingSettings;
-            IsEnabled = configuration.IsEnabled;
+    public RelayCommand<Window> SaveCommand { get; }
+    public ICommand ResetAllCommand { get; }
 
-            CollectSettingsItems(stage);
+    public FilterInstanceSettingsViewModel([CanBeNull] object editingSettings, FilterConfiguration configuration, FilterStage stage) {
+        FilterSettings = editingSettings;
+        IsEnabled = configuration.IsEnabled;
 
-            ResetAllCommand = new RelayCommand(ExecuteResetAll);
-            SaveCommand = new RelayCommand<Window>(ExecuteSave);
+        CollectSettingsItems(stage);
+
+        ResetAllCommand = new RelayCommand(ExecuteResetAll);
+        SaveCommand = new RelayCommand<Window>(ExecuteSave);
+    }
+
+    private void CollectSettingsItems(FilterStage stage) {
+        if (FilterSettings == null) return;
+        Type type = FilterSettings.GetType();
+
+        FilterSettingsItems.Clear();
+        foreach (PropertyInfo prop in type.GetProperties(BindingFlags.Public | BindingFlags.Instance)) {
+            FilterSettingAttribute attr = prop.GetCustomAttribute<FilterSettingAttribute>();
+            if (attr != null && attr.Stages.Contains(stage)) FilterSettingsItems.Add(new FilterInstanceSettingsOptionViewModel(FilterSettings, prop, attr));
         }
+    }
 
-        private void CollectSettingsItems(FilterStage stage) {
-            if (FilterSettings == null) return;
-            Type type = FilterSettings.GetType();
+    private void ExecuteResetAll() {
+        foreach (FilterInstanceSettingsOptionViewModel item in FilterSettingsItems) item.Reset();
+    }
 
-            FilterSettingsItems.Clear();
-            foreach (PropertyInfo prop in type.GetProperties(BindingFlags.Public | BindingFlags.Instance)) {
-                FilterSettingAttribute attr = prop.GetCustomAttribute<FilterSettingAttribute>();
-                if (attr != null && attr.Stages.Contains(stage)) FilterSettingsItems.Add(new FilterInstanceSettingsOptionViewModel(FilterSettings, prop, attr));
-            }
-        }
-
-        private void ExecuteResetAll() {
-            foreach (FilterInstanceSettingsOptionViewModel item in FilterSettingsItems) item.Reset();
-        }
-
-        private static void ExecuteSave(Window window) {
-            if (window == null) return;
-            window.DialogResult = true;
-        }
+    private static void ExecuteSave(Window window) {
+        if (window == null) return;
+        window.DialogResult = true;
     }
 }

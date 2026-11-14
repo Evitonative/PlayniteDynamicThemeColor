@@ -4,39 +4,28 @@ using System.Windows;
 using DynamicThemeColor.Model;
 using Playnite.SDK;
 
-namespace DynamicThemeColor.UI.ViewModels {
-    public class SchemeSelectorViewModel : ObservableObject {
-        public IEnumerable<RegisteredColorScheme> Candidates { get; }
-        public string DescriptionMessage { get; }
+namespace DynamicThemeColor.UI.ViewModels;
 
-        private RegisteredColorScheme selectedItem;
-        public RegisteredColorScheme SelectedItem {
-            get => selectedItem;
-            set => SetValue(ref selectedItem, value);
-        }
+public class SchemeSelectorViewModel : ObservableObject {
+    public RegisteredColorScheme SelectedItem { get; set => SetValue(ref field, value); }
+    public IEnumerable<RegisteredColorScheme> Candidates { get; }
+    public string DescriptionMessage { get; }
+    public bool RememberChoice { get; set => SetValue(ref field, value); } = true;
 
-        private bool rememberChoice = true;
-        public bool RememberChoice {
-            get => rememberChoice;
-            set => SetValue(ref rememberChoice, value);
-        }
+    public RelayCommand<Window> SelectCommand { get; }
 
-        public RelayCommand<Window> SelectCommand { get; }
+    public SchemeSelectorViewModel(IEnumerable<RegisteredColorScheme> candidates, string theme) {
+        Candidates = candidates;
+        SelectedItem = Candidates?.FirstOrDefault();
 
-        public SchemeSelectorViewModel(IEnumerable<RegisteredColorScheme> candidates, string theme) {
-            Candidates = candidates;
-            SelectedItem = Candidates?.FirstOrDefault();
+        DescriptionMessage = string.Format(
+            ResourceProvider.GetString("LOCDTCSchemeSelectDescription"),
+            theme ?? "unknown");
 
-            DescriptionMessage = string.Format(
-                ResourceProvider.GetString("LOCDTCSchemeSelectDescription"),
-                theme ?? "unknown");
+        SelectCommand = new RelayCommand<Window>(ExecuteSelect, _ => SelectedItem != null);
+    }
 
-            SelectCommand = new RelayCommand<Window>(ExecuteSelect, window => SelectedItem != null);
-        }
-
-        private static void ExecuteSelect(Window window) {
-            if (window == null) return;
-            window.DialogResult = true;
-        }
+    private static void ExecuteSelect(Window window) {
+        window?.DialogResult = true;
     }
 }
