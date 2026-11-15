@@ -106,31 +106,31 @@
                       Margin="{StaticResource Layout.Spacing.Section}">
             <StackPanel>
                 <StackPanel Margin="{StaticResource Layout.Spacing.Section}">
-                    <TextBlock Text="{DynamicResource LOCDTCFilterSettingsDescription}"
+                    <TextBlock Text="{DynamicResource LOCDTC.Dialog.FilterSettings.Description}"
                                Margin="{StaticResource Layout.Spacing.Item}"
                                Foreground="{DynamicResource TextBrush}"
                                TextWrapping="Wrap" />
 
                     <CheckBox IsChecked="{Binding IsEnabled}"
                               Margin="{StaticResource Layout.Spacing.Item}"
-                              Content="{DynamicResource LOCDTCFilterSettingsFilterEnabled}" />
+                              Content="{DynamicResource LOCDTC.Dialog.FilterSettings.Option.FilterEnabled}" />
                 </StackPanel>
 
                 <GroupBox Margin="{StaticResource Layout.Spacing.Section}">
                     <GroupBox.Header>
                         <StackPanel Orientation="Horizontal"
                                     Margin="{StaticResource Layout.Padding.GroupBox}">
-                            <TextBlock Text="{DynamicResource LOCDTCFilterSettingsFilterProvidedSettings}"
+                            <TextBlock Text="{DynamicResource LOCDTC.Dialog.FilterSettings.FilterOptions.Title}"
                                        Foreground="{DynamicResource TextBrush}"
                                        VerticalAlignment="Center" />
                             <c:HelpIcon VerticalAlignment="Center"
-                                        HelpToolTip="{DynamicResource LOCDTCFilterSettingsFilterProvidedSettingsHint}" />
+                                        HelpToolTip="{DynamicResource LOCDTC.Dialog.FilterSettings.FilterOptions.Hint}" />
                         </StackPanel>
                     </GroupBox.Header>
 
                     <StackPanel Margin="{StaticResource Layout.Padding.GroupBox}">
                         <StackPanel Visibility="{Binding HasNoSettings, Converter={StaticResource BoolToVis}}">
-                            <TextBlock Text="{DynamicResource LOCDTCFilterSettingsFilterNone}"
+                            <TextBlock Text="{DynamicResource LOCDTC.Dialog.FilterSettings.FilterOptions.Error.NoOptions}"
                                        Foreground="{DynamicResource TextBrushDarker}"
                                        Margin="{StaticResource Layout.Spacing.Item}"
                                        VerticalAlignment="Center" />
@@ -173,8 +173,8 @@
                                                             VerticalAlignment="Center"
                                                             HorizontalAlignment="Stretch" />
 
-                                            <Button Grid.Column="2" Content="{DynamicResource LOCDTCGenericResetIcon}"
-                                                    ToolTip="{DynamicResource LOCDTCFilterSettingsFilterSettingResetHint}"
+                                            <Button Grid.Column="2" Content="{DynamicResource LOCDTC.Generic.Icon.Reset}"
+                                                    ToolTip="{DynamicResource LOCDTC.Dialog.FilterSettings.FilterOptions.Option.Reset.Hint}"
                                                     Margin="{StaticResource Layout.Spacing.ItemBetween}"
                                                     Visibility="{Binding AddingEnabled, ElementName=Root, Converter={StaticResource BoolToVis}}"
                                                     Command="{Binding ResetCommand}" />
@@ -189,7 +189,7 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
 
-                            <Button Content="{DynamicResource LOCDTCGenericResetAll}"
+                            <Button Content="{DynamicResource LOCDTC.Generic.Button.ResetAll}"
                                     Margin="{StaticResource Layout.Spacing.Item}"
                                     Visibility="{Binding AddingEnabled, ElementName=Root, Converter={StaticResource BoolToVis}}"
                                     Command="{Binding ResetAllCommand}" />
@@ -206,13 +206,13 @@
             </Grid.ColumnDefinitions>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="{DynamicResource LOCDTCGenericSave}"
+                <Button Content="{DynamicResource LOCDTC.Generic.Button.Save}"
                         IsDefault="True"
                         Width="80"
                         Command="{Binding SaveCommand}"
                         CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
 
-                <Button Content="{DynamicResource LOCDTCGenericCancel}"
+                <Button Content="{DynamicResource LOCDTC.Generic.Button.Cancel}"
                         IsCancel="True"
                         Margin="{StaticResource Layout.Spacing.Between}"
                         Width="80" />

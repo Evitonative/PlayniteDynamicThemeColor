@@ -28,7 +28,7 @@ public class AddFilterViewModel : ObservableObject {
         EditOnAdd = editOnAdd;
 
         DescriptionMessage = string.Format(
-            ResourceProvider.GetString("LOCDTCFilterSelectDescription"), stage);
+            ResourceProvider.GetString("LOCDTC.Dialog.FilterSelect.Description"), stage);
         SelectCommand = new RelayCommand<Window>(ExecuteSelect, window => SelectedItem != null);
     }
 

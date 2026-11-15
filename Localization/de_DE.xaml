@@ -1,142 +1,144 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Generic -->
+    <sys:String x:Key="LOCDTC.Generic.AddonName">Dynamic Theme Color</sys:String>
+
+    <sys:String x:Key="LOCDTC.Generic.Button.Cancel">Abbrechen</sys:String>
+    <sys:String x:Key="LOCDTC.Generic.Button.Select">Wählen</sys:String>
+    <sys:String x:Key="LOCDTC.Generic.Button.Save">Speichern</sys:String>
+
+    <sys:String x:Key="LOCDTC.Generic.Icon.Reset">↺</sys:String>
+    <sys:String x:Key="LOCDTC.Generic.Button.ResetAll">↺ Alle Zurücksetzen</sys:String>
+
+    <sys:String x:Key="LOCDTC.Generic.Button.AddItem.Hint">Element Hinzufügen</sys:String>
+    <sys:String x:Key="LOCDTC.Generic.Button.RemoveItem.Hint">Element Entfernen</sys:String>
+    <sys:String x:Key="LOCDTC.Generic.Button.EditItem.Hint">Element Bearbeiten</sys:String>
+
+    <sys:String x:Key="LOCDTC.Generic.ListView.Column.Author">Autor</sys:String>
+    <sys:String x:Key="LOCDTC.Generic.ListView.Column.Version">Version</sys:String>
+
+    <!-- Settings -->
     <!-- Tabs -->
-    <sys:String x:Key="LOCDTCTabGeneral">Allgemein</sys:String>
-    <sys:String x:Key="LOCDTCTabSchemes">Schema</sys:String>
-    <sys:String x:Key="LOCDTCTabFilters">Filter</sys:String>
-    <sys:String x:Key="LOCDTCTabAdvanced">Erweitert</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Tab.General">Allgemein</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Tab.Schemes">Schema</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Tab.Filters">Filter</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Tab.Advanced">Erweitert</sys:String>
 
     <!-- General Tab -->
     <!-- View Targets -->
-    <sys:String x:Key="LOCDTCViewTargetsTitle">Aktive Ansichten</sys:String>
-    <sys:String x:Key="LOCDTCViewTargetHint">Ansichten, in denen das dynamische Theming angewendet werden soll.</sys:String>
-    <sys:String x:Key="LOCDTCViewTargetDetails">Detailansicht</sys:String>
-    <sys:String x:Key="LOCDTCViewTargetGrid">Rasteransicht</sys:String>
-    <sys:String x:Key="LOCDTCViewTargetList">Listenansicht</sys:String>
-    <sys:String x:Key="LOCDTCViewTargetFullscreen">Vollbild</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ViewTargets.Title">Aktive Ansichten</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ViewTargets.Hint">Ansichten, in denen das dynamische Theming angewendet werden soll.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ViewTargets.Option.Details">Detailansicht</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ViewTargets.Option.Grid">Rasteransicht</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ViewTargets.Option.List">Listenansicht</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ViewTargets.Option.Fullscreen">Vollbild</sys:String>
 
     <!-- Asset Priority Order -->
-    <sys:String x:Key="LOCDTCAssetPriorityOrderTitle">Asset-Priorität</sys:String>
-    <sys:String x:Key="LOCDTCAssetPriorityOrderHint" xml:space="preserve">Reihenfolge, in der versucht werden soll, Assets zu laden.&#x0a;Niedrigere Werte haben eine geringere Priorität.</sys:String>
-    <sys:String x:Key="LOCDTCAssetPriorityMoveUpHint">Hoch</sys:String>
-    <sys:String x:Key="LOCDTCAssetPriorityMoveDownHint">Runter</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.AssetPriority.Title">Asset-Priorität</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.AssetPriority.Hint" xml:space="preserve">Reihenfolge, in der versucht werden soll, Assets zu laden.&#x0a;Niedrigere Werte haben eine geringere Priorität.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.AssetPriority.MoveUp.Hint">Hoch</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.AssetPriority.MoveDown.Hint">Runter</sys:String>
 
     <!-- Extraction & Fallback Defaults -->
-    <sys:String x:Key="LOCDTCExtractionFallbackTitle">Extraktion &amp; Fallback-Standards</sys:String>
-    <sys:String x:Key="LOCDTCExtractionFallbackPaletteStyle">Palettenstil</sys:String>
-    <sys:String x:Key="LOCDTCExtractionFallbackPaletteStyleHint">Welcher Stil soll zum Erstellen der Farbpalette verwendet werden?</sys:String>
-    <sys:String x:Key="LOCDTCExtractionColorSelectionRange">Farbauswahlbereich</sys:String>
-    <sys:String x:Key="LOCDTCExtractionColorSelectionRangeHint" xml:space="preserve">Aus wie vielen Farben zur Erstellung der Palette gewählt werden soll.&#x0a;Weniger Farben liefern ein passenderes Ergebnis, mehr Farben sorgen für mehr Variation.</sys:String>
-    <sys:String x:Key="LOCDTCExtractionFallbackSeedColor">Fallback-Farbe</sys:String>
-    <sys:String x:Key="LOCDTCExtractionFallbackSeedColorHint">Diese Farbe wird verwendet, wenn für ein Bild keine Farbe extrahiert werden kann.</sys:String>
-
-    <!-- LOCDTCUseFallbackOnMissing -->
-    <sys:String x:Key="LOCDTCUseFallbackOnMissing">Fallback wenn Asset fehlt</sys:String>
-    <sys:String x:Key="LOCDTCUseFallbackOnMissingHint" xml:space="preserve">Wenn aktiviert, wird die Fallback-Farbe verwendet, wenn ein Spiel keine Assets hat.&#x0a;Wenn deaktiviert, werden die Standardfarben des Themes wiederhergestellt.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ExtractionFallback.Title">Extraktion &amp; Fallback-Standards</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ExtractionFallback.Option.PaletteStyle">Palettenstil</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ExtractionFallback.Option.PaletteStyle.Hint">Welcher Stil soll zum Erstellen der Farbpalette verwendet werden?</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ExtractionFallback.Option.SelectionRange">Farbauswahlbereich</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ExtractionFallback.Option.SelectionRange.Hint" xml:space="preserve">Aus wie vielen Farben zur Erstellung der Palette gewählt werden soll.&#x0a;Weniger Farben liefern ein passenderes Ergebnis, mehr Farben sorgen für mehr Variation.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ExtractionFallback.Option.SeedColor">Fallback-Farbe</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ExtractionFallback.Option.SeedColor.Hint">Diese Farbe wird verwendet, wenn für ein Bild keine Farbe extrahiert werden kann.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ExtractionFallback.Option.FallbackOnMissing">Fallback wenn Asset fehlt</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.ExtractionFallback.Option.FallbackOnMissing.Hint" xml:space="preserve">Wenn aktiviert, wird die Fallback-Farbe verwendet, wenn ein Spiel keine Assets hat.&#x0a;Wenn deaktiviert, werden die Standardfarben des Themes wiederhergestellt.</sys:String>
 
     <!-- Schemes Tab -->
-    <sys:String x:Key="LOCDTCActiveSchemes">Aktive Schemata</sys:String>
-    <sys:String x:Key="LOCDTCOtherSchemes">Weitere gefundene Schemata</sys:String>
-    <sys:String x:Key="LOCDTCSchemeNoOptions">Dieses Schema hat keine Einstellungen.</sys:String>
-    <sys:String x:Key="LOCDTCSchemeSourceBuiltIn">Built-in</sys:String>
-    <sys:String x:Key="LOCDTCSchemeSourceTheme">Design</sys:String>
-    <sys:String x:Key="LOCDTCSchemeSourceCustom">Benutzerdefiniert</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Schemes.ActiveSchemes">Aktive Schemata</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Schemes.OtherSchemes">Weitere gefundene Schemata</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Schemes.Scheme.NoOptions">Dieses Schema hat keine Einstellungen.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Schemes.Scheme.Source.BuiltIn">Built-in</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Schemes.Scheme.Source.Theme">Design</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Schemes.Scheme.Source.Custom">Benutzerdefiniert</sys:String>
 
     <!-- Filters Tab -->
-    <sys:String x:Key="LOCDTCFiltersGameFilters">Spielefilter</sys:String>
-    <sys:String x:Key="LOCDTCFiltersGameFiltersHint" xml:space="preserve">Spielefilter werden angewandt, bevor Farben für das Spiel generiert werden.&#x0a;Sie können verwendet werden, um ein Spiel zu ignorieren, wodurch die Standardpalette für dieses verwendet wird.</sys:String>
-    <sys:String x:Key="LOCDTCFiltersSeedFilters">Seed-Filter</sys:String>
-    <sys:String x:Key="LOCDTCFiltersSeedFiltersHint" xml:space="preserve">Seed-Filter werden auf die Farbe angewandt, die aus dem Artwork entnommen wurde.&#x0a;Die Seed-Farbe ist die Grundlage, von welcher die Farbpalette generiert wird.</sys:String>
-    <sys:String x:Key="LOCDTCFiltersPaletteFilters">Palettenfilter</sys:String>
-    <sys:String x:Key="LOCDTCFiltersPaletteFiltersHint" xml:space="preserve">Palettenfilter werden auf die Farbpalette angewandt, die aus der Seed-Farbe generiert wurde.</sys:String>
-    <sys:String x:Key="LOCDTCFiltersBrushFilters">Brush-Filter</sys:String>
-    <sys:String x:Key="LOCDTCFiltersBrushFiltersHint" xml:space="preserve">Brush-Filter werden direkt vor dem Färben der UI-Komponenten genutzt.&#x0a;Es ist die letzte Möglichkeit, Farben anzupassen.</sys:String>
-    <sys:String x:Key="LOCDTCFiltersFilterDisabledHintPrefix">Deaktiviert</sys:String>
-    <sys:String x:Key="LOCDTCFiltersEnableDisableFilterButtonHint">Ausgewählten Filter aktivieren/deaktivieren</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Filters.Stage.Game">Spielefilter</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Filters.Stage.Game.Hint" xml:space="preserve">Spielefilter werden angewandt, bevor Farben für das Spiel generiert werden.&#x0a;Sie können verwendet werden, um ein Spiel zu ignorieren, wodurch die Standardpalette für dieses verwendet wird.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Filters.Stage.Seed">Seed-Filter</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Filters.Stage.Seed.Hint" xml:space="preserve">Seed-Filter werden auf die Farbe angewandt, die aus dem Artwork entnommen wurde.&#x0a;Die Seed-Farbe ist die Grundlage, von welcher die Farbpalette generiert wird.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Filters.Stage.Palette">Palettenfilter</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Filters.Stage.Palette.Hint" xml:space="preserve">Palettenfilter werden auf die Farbpalette angewandt, die aus der Seed-Farbe generiert wurde.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Filters.Stage.Brush">Brush-Filter</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Filters.Stage.Brush.Hint" xml:space="preserve">Brush-Filter werden direkt vor dem Färben der UI-Komponenten genutzt.&#x0a;Es ist die letzte Möglichkeit, Farben anzupassen.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Filters.Filter.Prefix.Disabled">Deaktiviert</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Filters.Button.DisableFilter.Hint">Ausgewählten Filter aktivieren/deaktivieren</sys:String>
 
     <!-- Advanced Tab -->
-    <sys:String x:Key="LOCDTCAdvancedWarning" xml:space="preserve">Achtung: Diese Einstellungen existieren weitestgehend für Debugging-Zwecke.&#x0a;&#x0a;Lies die Tooltips, bevor du irgendetwas anklickst.&#x0a;Es kann unvorhergesehenes Verhalten auftreten, auch wenn du die Tooltips gelesen hast.&#x0a;Wenn du ungespeicherte Änderungen hast, speichere sie zuerst.&#x0a;Wenn etwas kaputt geht, starte Playnite neu.&#x0a;&#x0a;Verwendung unter eigener Gefahr.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.Warning" xml:space="preserve">Achtung: Diese Einstellungen existieren weitestgehend für Debugging-Zwecke.&#x0a;&#x0a;Lies die Tooltips, bevor du irgendetwas anklickst.&#x0a;Es kann unvorhergesehenes Verhalten auftreten, auch wenn du die Tooltips gelesen hast.&#x0a;Wenn du ungespeicherte Änderungen hast, speichere sie zuerst.&#x0a;Wenn etwas kaputt geht, starte Playnite neu.&#x0a;&#x0a;Verwendung unter eigener Gefahr.</sys:String>
 
-    <sys:String x:Key="LOCDTCAdvancedGeneralTitle">Allgemein</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedGeneralResetSettingsButton">Alle Einstellungen Zurücksetzen</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedGeneralResetSettingsButtonHint">Playnite im Anschluss neu starten!</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.General.Title">Allgemein</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.General.Button.ResetSettings">Alle Einstellungen Zurücksetzen</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.General.Button.ResetSettings.Hint">Playnite im Anschluss neu starten!</sys:String>
 
-    <sys:String x:Key="LOCDTCAdvancedCacheTitle">Cache</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedCacheDisable">Cache Deaktivieren</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedCacheCount">Zwischengespeicherte Spiele:</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedCacheClear">Cache Leeren</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedCacheGames">Zwischengespeicherte Spiele</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedCacheRemoveSingleGameHint">Spiel aus dem Cache entfernen.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.Cache.Title">Cache</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.Cache.Option.DisableCache">Cache Deaktivieren</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.Cache.Count">Zwischengespeicherte Spiele:</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.Cache.Button.Clear">Cache Leeren</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.Cache.Games.Title">Zwischengespeicherte Spiele</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.Cache.Games.Button.RemoveGame.Hint">Spiel aus dem Cache entfernen.</sys:String>
 
-    <sys:String x:Key="LOCDTCAdvancedSchemeEngineTitle">Scheme Engine</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedAdvancedOpenSchemesFolderButton">Schemata-Ordner Öffnen</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedSchemeEngineSchemeSelectButton">Schema Neu Auswählen</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedSchemeEngineSchemeSelectButtonHint">Wähle das aktuelle Schema neu aus.</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedSchemeEngineThemeSchemeClearButton">Alle Design-Schema-Verbindungen Löschen</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedSchemeEngineThemeSchemeClearButtonHint" xml:space="preserve">Dies wird erst beim Speichern umgesetzt.&#x0a;&#x0a;Du wirst möglicherweise sofort gefragt, neue Verbindungen zu erstellen, falls nötig.</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedSchemeEngineReprepareButton">Alle Schemata Neu Laden</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedSchemeEngineReprepareButtonHint">Du möchtest wahrscheinlich auch die Brushes erneuern.</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedSchemeEngineRefreshBrushesButton">Alle Brushes erneuern</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedSchemeEngineRefreshBrushesButtonHint">Das passiert auch, wenn du speicherst.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.SchemeEngine.Title">Scheme Engine</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.SchemeEngine.Button.OpenFolder">Schemata-Ordner Öffnen</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.SchemeEngine.Button.Reselect">Schema Neu Auswählen</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.SchemeEngine.Button.Reselect.Hint">Wähle das aktuelle Schema neu aus.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.SchemeEngine.Button.ClearThemeSchemeLink">Alle Design-Schema-Verbindungen Löschen</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.SchemeEngine.Button.ClearThemeSchemeLink.Hint" xml:space="preserve">Dies wird erst beim Speichern umgesetzt.&#x0a;&#x0a;Du wirst möglicherweise sofort gefragt, neue Verbindungen zu erstellen, falls nötig.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.SchemeEngine.Button.Prepare">Alle Schemata Neu Laden</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.SchemeEngine.Button.Prepare.Hint">Du möchtest wahrscheinlich auch die Brushes erneuern.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.SchemeEngine.Button.RefreshBrushes">Alle Brushes erneuern</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.SchemeEngine.Button.RefreshBrushes.Hint">Das passiert auch, wenn du speicherst.</sys:String>
 
-    <sys:String x:Key="LOCDTCAdvancedFilterRegistryTitle">Filter-Registry</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedFilterRegistryReloadFiltersButton">Filterliste Neu Laden</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedFilterRegistryReloadFiltersButtonHint">Lädt die Liste der verfügbaren Filter neu.</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedFilterRegistryRefreshFilterInstancesButton">Filterinstanzen Neu Laden</sys:String>
-    <sys:String x:Key="LOCDTCAdvancedFilterRegistryRefreshFilterInstancesButtonHint">Erstellt alle Filterinstanzen aus den Einstellungen neu.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.FilterRegistry.Title">Filter-Registry</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.FilterRegistry.Button.ReloadFilters">Filterliste Neu Laden</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.FilterRegistry.Button.ReloadFilters.Hint">Lädt die Liste der verfügbaren Filter neu.</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.FilterRegistry.Button.RefreshInstances">Filterinstanzen Neu Laden</sys:String>
+    <sys:String x:Key="LOCDTC.Settings.Advanced.FilterRegistry.Button.RefreshInstances.Hint">Erstellt alle Filterinstanzen aus den Einstellungen neu.</sys:String>
 
     <!-- Scheme Select Dialog -->
-    <sys:String x:Key="LOCDTCSchemeSelectWindowTitle">Schema Auswählen</sys:String>
-    <sys:String x:Key="LOCDTCSchemeSelectDescription">Du hast mehrere Schemata installiert, welche dein Design "{0}" unterstützen. Bitte wähle eins aus.</sys:String>
-    <sys:String x:Key="LOCDTCSchemeSelectColumnSchemeName">Schemaname</sys:String>
-    <sys:String x:Key="LOCDTCSchemeSelectRememberChoice">Auswahl merken</sys:String>
-    <sys:String x:Key="LOCDTCSchemeSelectRememberChoiceHint">Dies kann jederzeit in den erweiterten Einstellungen widerrufen werden.</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.SchemeSelect.Title">Schema Auswählen</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.SchemeSelect.Description">Du hast mehrere Schemata installiert, welche dein Design "{0}" unterstützen. Bitte wähle eins aus.</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.SchemeSelect.ListView.Column.SchemeName">Schemaname</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.SchemeSelect.Option.RememberChoice">Auswahl merken</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.SchemeSelect.Option.RememberChoice.Hint">Dies kann jederzeit in den erweiterten Einstellungen widerrufen werden.</sys:String>
 
     <!-- Filter Select Dialog -->
-    <sys:String x:Key="LOCDTCFilterSelectNoFiltersForStage">Keine Filter für {0} verfügbar.</sys:String>
-    <sys:String x:Key="LOCDTCFilterSelectWindowTitle">Filter auswählen</sys:String>
-    <sys:String x:Key="LOCDTCFilterSelectDescription">Wähle einen Filter für den Filterschritt {0} aus.</sys:String>
-    <sys:String x:Key="LOCDTCFilterSelectColumnName">Filtername</sys:String>
-    <sys:String x:Key="LOCDTCFilterSelectEditNow">Filter nach dem Hinzufügen bearbeiten</sys:String>
-    <sys:String x:Key="LOCDTCFilterSelectFailed">Der Filter konnte nicht hinzugefügt werden.</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.FilterSelect.Title">Filter auswählen</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.FilterSelect.Description">Wähle einen Filter für den Filterschritt {0} aus.</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.FilterSelect.ListView.Column.FilterName">Filtername</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.FilterSelect.Option.EditNow">Filter nach dem Hinzufügen bearbeiten</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.FilterSelect.Error.NoFiltersForStage">Keine Filter für {0} verfügbar.</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.FilterSelect.Error.SelectFailed">Der Filter konnte nicht hinzugefügt werden.</sys:String>
 
     <!-- Filter Settings Dialog -->
-    <sys:String x:Key="LOCDTCFilterSettingsWindowTitle">Filter-Einstellungen | {0}</sys:String>
-    <sys:String x:Key="LOCDTCFilterSettingsDescription">Diese Einstellungen gelten nur für diese Instanz des Filters.</sys:String>
-    <sys:String x:Key="LOCDTCFilterSettingsFilterEnabled">Filter aktiv</sys:String>
-    <sys:String x:Key="LOCDTCFilterSettingsFilterProvidedSettings">Filteroptionen</sys:String>
-    <sys:String x:Key="LOCDTCFilterSettingsFilterProvidedSettingsHint">Diese Einstellungen werden vom Filter bereitgestellt. Übersetzungen sind möglicherweise nicht vorhanden.</sys:String>
-    <sys:String x:Key="LOCDTCFilterSettingsFilterNone">Dieser Filter hat keine Optionen für diesen Schritt.</sys:String>
-    <sys:String x:Key="LOCDTCFilterSettingsFilterSettingResetHint">Option Zurücksetzen</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.FilterSettings.Title">Filter-Einstellungen | {0}</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.FilterSettings.Description">Diese Einstellungen gelten nur für diese Instanz des Filters.</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.FilterSettings.Option.FilterEnabled">Filter aktiv</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.FilterSettings.FilterOptions.Title">Filteroptionen</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.FilterSettings.FilterOptions.Hint">Diese Einstellungen werden vom Filter bereitgestellt. Übersetzungen sind möglicherweise nicht vorhanden.</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.FilterSettings.FilterOptions.Error.NoOptions">Dieser Filter hat keine Optionen für diesen Schritt.</sys:String>
+    <sys:String x:Key="LOCDTC.Dialog.FilterSettings.FilterOptions.Option.Reset.Hint">Option Zurücksetzen</sys:String>
 
     <!-- Context Menu -->
-    <sys:String x:Key="LOCDTCContextCopyGameId">Spiel-ID kopieren</sys:String>
-    <sys:String x:Key="LOCDTCContextBlacklistGame">Spiel Blacklisten</sys:String>
-    <sys:String x:Key="LOCDTCContextWhitelistGame">Spiel Whitelisten</sys:String>
-    <sys:String x:Key="LOCDTCContextBlacklistGameAdded" xml:space="preserve">Spiel erfolgreich geblacklistet. Du kannst den Filter jederzeit in den Add-on-Einstellungen von Dynamic Theme Color im Tab Filter entfernen.&#x0a;&#x0a;(Shift-Klick halten, um diese Nachricht zu überspringen)</sys:String>
-    <sys:String x:Key="LOCDTCContextWhitelistGameAdded" xml:space="preserve">Spiel erfolgreich gewhitelistet. Du kannst den Filter jederzeit in den Add-on-Einstellungen von Dynamic Theme Color im Tab Filter entfernen.&#x0a;&#x0a;(Shift-Klick halten, um diese Nachricht zu überspringen)</sys:String>
-    <sys:String x:Key="LOCDTCContextBlacklistGameFailed">Spiel konnte nicht geblacklistet werden.</sys:String>
-    <sys:String x:Key="LOCDTCContextWhitelistGameFailed">Spiel konnte nicht gewhitelistet werden.</sys:String>
-    <sys:String x:Key="LOCDTCContextBlacklistGameDuplicate" xml:space="preserve">Das Spiel ist bereits geblacklistet. Möchtest du es stattdessen von der Blacklist entfernen?&#x0a;&#x0a;Wenn das Spiel für dich gerade nicht geblacklistet ist, klicke auf Ja und blackliste es erneut.</sys:String>
-    <sys:String x:Key="LOCDTCContextWhitelistGameDuplicate" xml:space="preserve">Das Spiel ist bereits gewhitelistet. Möchtest du es stattdessen von der Whitelist entfernen?&#x0a;&#x0a;Wenn das Spiel für dich gerade nicht gewhitelistet ist, klicke auf Ja und whiteliste es erneut.</sys:String>
-    <sys:String x:Key="LOCDTCContextOverrideGameSeed">Spielfarbe überschreiben</sys:String>
-    <sys:String x:Key="LOCDTCContextOverrideGameSeedPreviousFound" xml:space="preserve">Die Farbe des Spiels ist bereits überschrieben.&#x0a;&#x0a;Soll der bestehende Eintrag überschrieben werden?</sys:String>
-
-    <!-- Generics -->
-    <sys:String x:Key="LOCDTCGenericDTC">Dynamic Theme Color</sys:String>
-
-    <sys:String x:Key="LOCDTCGenericCancel">Abbrechen</sys:String>
-    <sys:String x:Key="LOCDTCGenericSelect">Wählen</sys:String>
-    <sys:String x:Key="LOCDTCGenericSave">Speichern</sys:String>
-
-    <sys:String x:Key="LOCDTCGenericResetIcon">↺</sys:String>
-    <sys:String x:Key="LOCDTCGenericResetAll">↺ Alle Zurücksetzen</sys:String>
-
-    <sys:String x:Key="LOCDTCGenericAddItem">Element Hinzufügen</sys:String>
-    <sys:String x:Key="LOCDTCGenericRemoveItem">Element Entfernen</sys:String>
-    <sys:String x:Key="LOCDTCGenericEditItem">Element Bearbeiten</sys:String>
-
-    <sys:String x:Key="LOCDTCGenericColumnAuthor">Autor</sys:String>
-    <sys:String x:Key="LOCDTCGenericColumnVersion">Version</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.CopyGameId">Spiel-ID kopieren</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Blacklist">Spiel Blacklisten</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Whitelist">Spiel Whitelisten</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Blacklist.Title">Blacklist</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Whitelist.Title">Whitelist</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Blacklist.Success.Pattern" xml:space="preserve">Spiel erfolgreich geblacklistet. Du kannst den Filter jederzeit in den Add-on-Einstellungen von Dynamic Theme Color im Tab Filter entfernen.</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Whitelist.Success.Pattern" xml:space="preserve">Spiel erfolgreich gewhitelistet. Du kannst den Filter jederzeit in den Add-on-Einstellungen von Dynamic Theme Color im Tab Filter entfernen</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Success.SkipNote">(Shift-Klick halten, um diese Nachricht zu überspringen)</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Blacklist.Failed.Pattern">Spiel konnte nicht geblacklistet werden.</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Whitelist.Failed.Pattern">Spiel konnte nicht gewhitelistet werden.</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Blacklist.Duplicate.Pattern" xml:space="preserve">Das Spiel ist bereits geblacklistet. Möchtest du es stattdessen von der Blacklist entfernen?&#x0a;&#x0a;Wenn das Spiel für dich gerade nicht geblacklistet ist, klicke auf Ja und blackliste es erneut.</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Whitelist.Duplicate.Pattern" xml:space="preserve">Das Spiel ist bereits gewhitelistet. Möchtest du es stattdessen von der Whitelist entfernen?&#x0a;&#x0a;Wenn das Spiel für dich gerade nicht gewhitelistet ist, klicke auf Ja und whiteliste es erneut.</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.SeedColor.Title">Spielfarbe überschreiben</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.SeedColor.Duplicate" xml:space="preserve">Die Farbe des Spiels ist bereits überschrieben.&#x0a;&#x0a;Soll der bestehende Eintrag überschrieben werden?</sys:String>
 </ResourceDictionary>

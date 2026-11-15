@@ -22,29 +22,29 @@
                 <GroupBox.Header>
                     <StackPanel Orientation="Horizontal"
                                 Margin="{StaticResource Layout.Padding.GroupBox}">
-                        <TextBlock Text="{DynamicResource LOCDTCViewTargetsTitle}"
+                        <TextBlock Text="{DynamicResource LOCDTC.Settings.ViewTargets.Title}"
                                    VerticalAlignment="Center" />
                         <c:HelpIcon VerticalAlignment="Center"
-                                    HelpToolTip="{DynamicResource LOCDTCViewTargetHint}" />
+                                    HelpToolTip="{DynamicResource LOCDTC.Settings.ViewTargets.Hint}" />
                     </StackPanel>
                 </GroupBox.Header>
 
                 <StackPanel Margin="{StaticResource Layout.Padding.GroupBox}">
                     <CheckBox IsChecked="{Binding Settings.ApplyInDetailsView}"
                               Margin="{StaticResource Layout.Spacing.Item}"
-                              Content="{DynamicResource LOCDTCViewTargetDetails}" />
+                              Content="{DynamicResource LOCDTC.Settings.ViewTargets.Option.Details}" />
 
                     <CheckBox IsChecked="{Binding Settings.ApplyInGridView}"
                               Margin="{StaticResource Layout.Spacing.Item}"
-                              Content="{DynamicResource LOCDTCViewTargetGrid}" />
+                              Content="{DynamicResource LOCDTC.Settings.ViewTargets.Option.Grid}" />
 
                     <CheckBox IsChecked="{Binding Settings.ApplyInListView}"
                               Margin="{StaticResource Layout.Spacing.Item}"
-                              Content="{DynamicResource LOCDTCViewTargetList}" />
+                              Content="{DynamicResource LOCDTC.Settings.ViewTargets.Option.List}" />
 
                     <CheckBox IsChecked="{Binding Settings.ApplyInFullscreen}"
                               Margin="{StaticResource Layout.Spacing.Item}"
-                              Content="{DynamicResource LOCDTCViewTargetFullscreen}" />
+                              Content="{DynamicResource LOCDTC.Settings.ViewTargets.Option.Fullscreen}" />
                 </StackPanel>
             </GroupBox>
 
@@ -59,11 +59,11 @@
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Column="0" VerticalAlignment="Center"
-                                   Text="{DynamicResource LOCDTCAssetPriorityOrderTitle}" />
+                                   Text="{DynamicResource LOCDTC.Settings.AssetPriority.Title}" />
 
                         <c:HelpIcon
                             Grid.Column="1" VerticalAlignment="Center"
-                            HelpToolTip="{DynamicResource LOCDTCAssetPriorityOrderHint}" />
+                            HelpToolTip="{DynamicResource LOCDTC.Settings.AssetPriority.Hint}" />
 
                         <rl:RankableToolbarHeader
                             Grid.Column="2" VerticalAlignment="Center"
@@ -81,7 +81,7 @@
                 <GroupBox.Header>
                     <StackPanel Orientation="Horizontal"
                                 Margin="{StaticResource Layout.Padding.GroupBox}">
-                        <TextBlock Text="{DynamicResource LOCDTCExtractionFallbackTitle}"
+                        <TextBlock Text="{DynamicResource LOCDTC.Settings.ExtractionFallback.Title}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </GroupBox.Header>
@@ -102,7 +102,7 @@
 
                     <!-- Palette Style -->
                     <TextBlock Grid.Row="0" Grid.Column="0"
-                               Text="{DynamicResource LOCDTCExtractionFallbackPaletteStyle}"
+                               Text="{DynamicResource LOCDTC.Settings.ExtractionFallback.Option.PaletteStyle}"
                                VerticalAlignment="Center"
                                Margin="{StaticResource Layout.Spacing.Item}" />
                     <ComboBox Grid.Row="0" Grid.Column="1"
@@ -111,11 +111,11 @@
                               VerticalAlignment="Center" Margin="{StaticResource Layout.Spacing.Item}"
                               HorizontalAlignment="Stretch" />
                     <c:HelpIcon Grid.Row="0" Grid.Column="2"
-                                HelpToolTip="{DynamicResource LOCDTCExtractionFallbackPaletteStyleHint}" />
+                                HelpToolTip="{DynamicResource LOCDTC.Settings.ExtractionFallback.Option.PaletteStyle.Hint}" />
 
                     <!-- Color Selection Range -->
                     <TextBlock Grid.Row="1" Grid.Column="0"
-                               Text="{DynamicResource LOCDTCExtractionColorSelectionRange}"
+                               Text="{DynamicResource LOCDTC.Settings.ExtractionFallback.Option.SelectionRange}"
                                VerticalAlignment="Center"
                                Margin="{StaticResource Layout.Spacing.Item}" />
                     <Grid Grid.Row="1" Grid.Column="1"
@@ -139,11 +139,11 @@
                     </Grid>
                     <c:HelpIcon Grid.Row="1" Grid.Column="2"
                                 Margin="0,0,0,8"
-                                HelpToolTip="{DynamicResource LOCDTCExtractionColorSelectionRangeHint}" />
+                                HelpToolTip="{DynamicResource LOCDTC.Settings.ExtractionFallback.Option.SelectionRange.Hint}" />
 
                     <!-- Fallback Seed Color -->
                     <TextBlock Grid.Row="2" Grid.Column="0"
-                               Text="{DynamicResource LOCDTCExtractionFallbackSeedColor}"
+                               Text="{DynamicResource LOCDTC.Settings.ExtractionFallback.Option.SeedColor}"
                                VerticalAlignment="Center"
                                Margin="{StaticResource Layout.Spacing.Item}" />
                     <Grid Grid.Row="2" Grid.Column="1"
@@ -178,11 +178,11 @@
                     </Grid>
                     <c:HelpIcon Grid.Row="2" Grid.Column="2"
                                 VerticalAlignment="Center"
-                                HelpToolTip="{DynamicResource LOCDTCExtractionFallbackSeedColorHint}" />
+                                HelpToolTip="{DynamicResource LOCDTC.Settings.ExtractionFallback.Option.SeedColor.Hint}" />
 
                     <!-- Use Fallback on Missing -->
                     <TextBlock Grid.Row="3" Grid.Column="0"
-                               Text="{DynamicResource LOCDTCUseFallbackOnMissing}"
+                               Text="{DynamicResource LOCDTC.Settings.ExtractionFallback.Option.FallbackOnMissing}"
                                VerticalAlignment="Center"
                                Margin="{StaticResource Layout.Spacing.Item}" />
                     <CheckBox Grid.Row="3" Grid.Column="1"
@@ -192,7 +192,7 @@
                               Margin="{StaticResource Layout.Spacing.Item}" />
                     <c:HelpIcon Grid.Row="3" Grid.Column="2"
                                 Margin="0,0,0,8"
-                                HelpToolTip="{DynamicResource LOCDTCUseFallbackOnMissingHint}" />
+                                HelpToolTip="{DynamicResource LOCDTC.Settings.ExtractionFallback.Option.FallbackOnMissing.Hint}" />
                 </Grid>
             </GroupBox>
         </StackPanel>

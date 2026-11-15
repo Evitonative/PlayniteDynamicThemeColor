@@ -158,8 +158,8 @@ public class FilterSettingsViewModel : ObservableObject, ISettings {
 
         if (!compatibleFilters.Any()) {
             addon.PlayniteApi.Dialogs.ShowMessage(
-                string.Format(ResourceProvider.GetString("LOCDTCFilterSelectNoFiltersForStage"), Enum.GetName(typeof(FilterStage), stage)),
-                ResourceProvider.GetString("LOCDTCFilterSelectWindowTitle"));
+                string.Format(ResourceProvider.GetString("LOCDTC.Dialog.FilterSelect.Error.NoFiltersForStage"), Enum.GetName(typeof(FilterStage), stage)),
+                ResourceProvider.GetString("LOCDTC.Dialog.FilterSelect.Title"));
             return;
         }
 
@@ -169,7 +169,7 @@ public class FilterSettingsViewModel : ObservableObject, ISettings {
             ShowCloseButton = true,
         });
 
-        window.Title = ResourceProvider.GetString("LOCDTCFilterSelectWindowTitle");
+        window.Title = ResourceProvider.GetString("LOCDTC.Dialog.FilterSelect.Title");
         window.Width = 550;
         window.SizeToContent = SizeToContent.Height;
         window.MinHeight = 200;
@@ -195,8 +195,8 @@ public class FilterSettingsViewModel : ObservableObject, ISettings {
         if (filterConfig == null ||
             !FilterRegistry.TryGetFilterInstance(filterConfig.InstanceId, out SchemeFilter instance)) {
             addon.PlayniteApi.Dialogs.ShowMessage(
-                ResourceProvider.GetString("LOCDTCFilterSelectFailed"),
-                ResourceProvider.GetString("LOCDTCFilterSelectWindowTitle"),
+                ResourceProvider.GetString("LOCDTC.Dialog.FilterSelect.Error.SelectFailed"),
+                ResourceProvider.GetString("LOCDTC.Dialog.FilterSelect.Title"),
                 MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
@@ -206,8 +206,8 @@ public class FilterSettingsViewModel : ObservableObject, ISettings {
         SchemeFilterAttribute attr = instance.GetType().GetCustomAttribute<SchemeFilterAttribute>();
         if (attr == null) {
             addon.PlayniteApi.Dialogs.ShowMessage(
-                ResourceProvider.GetString("LOCDTCFilterSelectFailed"),
-                ResourceProvider.GetString("LOCDTCFilterSelectWindowTitle"),
+                ResourceProvider.GetString("LOCDTC.Dialog.FilterSelect.Error.SelectFailed"),
+                ResourceProvider.GetString("LOCDTC.Dialog.FilterSelect.Title"),
                 MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
@@ -270,7 +270,7 @@ public class FilterItemViewModel(
     public string DisplayName => Instance.Name ?? attribute.Name;
     public string Tooltip => IsEnabled
         ? DisplayName
-        : $"[{ResourceProvider.GetString("LOCDTCFiltersFilterDisabledHintPrefix")}] {DisplayName}";
+        : $"[{ResourceProvider.GetString("LOCDTC.Settings.Filters.Filter.Prefix.Disabled")}] {DisplayName}";
 
     public void EditFilter() {
         EnsureStronglyTypedSettings();
@@ -283,7 +283,7 @@ public class FilterItemViewModel(
         });
 
         window.Title = string.Format(
-            ResourceProvider.GetString("LOCDTCFilterSettingsWindowTitle"),
+            ResourceProvider.GetString("LOCDTC.Dialog.FilterSettings.Title"),
             DisplayName);
         window.Width = 550;
         window.MinWidth = 400;

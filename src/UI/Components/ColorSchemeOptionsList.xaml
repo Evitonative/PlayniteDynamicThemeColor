@@ -42,15 +42,15 @@
                                 <Setter Property="Foreground" Value="{StaticResource Brush.Badge.Default.Foreground}" />
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding ColorScheme.SchemeSource, ElementName=Root}" Value="BuiltIn">
-                                        <Setter Property="Text" Value="{DynamicResource LOCDTCSchemeSourceBuiltIn}" />
+                                        <Setter Property="Text" Value="{DynamicResource LOCDTC.Settings.Schemes.Scheme.Source.BuiltIn}" />
                                         <Setter Property="Foreground" Value="{StaticResource Brush.Badge.BuiltIn.Foreground}" />
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding ColorScheme.SchemeSource, ElementName=Root}" Value="Theme">
-                                        <Setter Property="Text" Value="{DynamicResource LOCDTCSchemeSourceTheme}" />
+                                        <Setter Property="Text" Value="{DynamicResource LOCDTC.Settings.Schemes.Scheme.Source.Theme}" />
                                         <Setter Property="Foreground" Value="{StaticResource Brush.Badge.Theme.Foreground}" />
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding ColorScheme.SchemeSource, ElementName=Root}" Value="Custom">
-                                        <Setter Property="Text" Value="{DynamicResource LOCDTCSchemeSourceCustom}" />
+                                        <Setter Property="Text" Value="{DynamicResource LOCDTC.Settings.Schemes.Scheme.Source.Custom}" />
                                         <Setter Property="Foreground" Value="{StaticResource Brush.Badge.Custom.Foreground}" />
                                     </DataTrigger>
                                 </Style.Triggers>
@@ -77,7 +77,7 @@
             </ItemsControl>
 
             <TextBlock x:Name="FallbackText"
-                       Text="{DynamicResource LOCDTCSchemeNoOptions}"
+                       Text="{DynamicResource LOCDTC.Settings.Schemes.Scheme.NoOptions}"
                        Foreground="{DynamicResource TextBrushDarker}"
                        Margin="{StaticResource Layout.Spacing.Section}"
                        Visibility="Collapsed">

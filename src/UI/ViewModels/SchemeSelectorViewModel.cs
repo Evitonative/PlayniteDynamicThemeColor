@@ -19,7 +19,7 @@ public class SchemeSelectorViewModel : ObservableObject {
         SelectedItem = Candidates?.FirstOrDefault();
 
         DescriptionMessage = string.Format(
-            ResourceProvider.GetString("LOCDTCSchemeSelectDescription"),
+            ResourceProvider.GetString("LOCDTC.Dialog.SchemeSelect.Description"),
             theme ?? "unknown");
 
         SelectCommand = new RelayCommand<Window>(ExecuteSelect, _ => SelectedItem != null);

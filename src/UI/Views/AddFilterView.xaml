@@ -44,7 +44,7 @@
 
                     <ListView.View>
                         <GridView>
-                            <GridViewColumn Header="{DynamicResource LOCDTCFilterSelectColumnName}" Width="250">
+                            <GridViewColumn Header="{DynamicResource LOCDTC.Dialog.FilterSelect.ListView.Column.FilterName}" Width="250">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock d:DataContext="{d:DesignInstance Type=vm:FilterCandidateViewModel}"
@@ -54,7 +54,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <GridViewColumn Header="{DynamicResource LOCDTCGenericColumnAuthor}" Width="Auto">
+                            <GridViewColumn Header="{DynamicResource LOCDTC.Generic.ListView.Column.Author}" Width="Auto">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock d:DataContext="{d:DesignInstance Type=vm:FilterCandidateViewModel}"
@@ -64,7 +64,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <GridViewColumn Header="{DynamicResource LOCDTCGenericColumnVersion}" Width="Auto">
+                            <GridViewColumn Header="{DynamicResource LOCDTC.Generic.ListView.Column.Version}" Width="Auto">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock d:DataContext="{d:DesignInstance Type=vm:FilterCandidateViewModel}"
@@ -88,19 +88,19 @@
             <StackPanel Grid.Column="0"
                         Orientation="Horizontal"
                         VerticalAlignment="Center">
-                <CheckBox Content="{DynamicResource LOCDTCFilterSelectEditNow}"
+                <CheckBox Content="{DynamicResource LOCDTC.Dialog.FilterSelect.Option.EditNow}"
                           IsChecked="{Binding EditOnAdd, Mode=TwoWay}"
                           VerticalAlignment="Center" />
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="{DynamicResource LOCDTCGenericSelect}"
+                <Button Content="{DynamicResource LOCDTC.Generic.Button.Select}"
                         IsDefault="True"
                         Width="80"
                         Command="{Binding SelectCommand}"
                         CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
 
-                <Button Content="{DynamicResource LOCDTCGenericCancel}"
+                <Button Content="{DynamicResource LOCDTC.Generic.Button.Cancel}"
                         IsCancel="True"
                         Margin="{StaticResource Layout.Spacing.Between}"
                         Width="80" />

@@ -55,10 +55,10 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Column="0" Text="{DynamicResource LOCDTCFiltersGameFilters}"
+                        <TextBlock Grid.Column="0" Text="{DynamicResource LOCDTC.Settings.Filters.Stage.Game}"
                                    VerticalAlignment="Center" />
                         <c:HelpIcon Grid.Column="1" VerticalAlignment="Center"
-                                    HelpToolTip="{DynamicResource LOCDTCFiltersGameFiltersHint}" />
+                                    HelpToolTip="{DynamicResource LOCDTC.Settings.Filters.Stage.Game.Hint}" />
 
                         <rl:RankableToolbarHeader
                             Grid.Column="2" VerticalAlignment="Center"
@@ -69,7 +69,7 @@
 
                             <rl:RankableToolbarHeader.AdditionalButtons>
                                 <Button Content="⏻"
-                                        ToolTip="{DynamicResource LOCDTCFiltersEnableDisableFilterButtonHint}"
+                                        ToolTip="{DynamicResource LOCDTC.Settings.Filters.Button.DisableFilter.Hint}"
                                         Command="{Binding UpdateGameFilterEnabledCommand}"/>
                             </rl:RankableToolbarHeader.AdditionalButtons>
                         </rl:RankableToolbarHeader>
@@ -95,10 +95,10 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Column="0" Text="{DynamicResource LOCDTCFiltersSeedFilters}"
+                        <TextBlock Grid.Column="0" Text="{DynamicResource LOCDTC.Settings.Filters.Stage.Seed}"
                                    VerticalAlignment="Center" />
                         <c:HelpIcon Grid.Column="1" VerticalAlignment="Center"
-                                    HelpToolTip="{DynamicResource LOCDTCFiltersSeedFiltersHint}" />
+                                    HelpToolTip="{DynamicResource LOCDTC.Settings.Filters.Stage.Seed.Hint}" />
 
                         <rl:RankableToolbarHeader
                             Grid.Column="2" VerticalAlignment="Center"
@@ -108,7 +108,7 @@
                             AddCommand="{Binding AddSeedFilterCommand}">
                             <rl:RankableToolbarHeader.AdditionalButtons>
                                 <Button Content="⏻"
-                                        ToolTip="{DynamicResource LOCDTCFiltersEnableDisableFilterButtonHint}"
+                                        ToolTip="{DynamicResource LOCDTC.Settings.Filters.Button.DisableFilter.Hint}"
                                         Command="{Binding UpdateSeedFilterEnabledCommand}"/>
                             </rl:RankableToolbarHeader.AdditionalButtons>
                         </rl:RankableToolbarHeader>
@@ -133,11 +133,11 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Column="0" Text="{DynamicResource LOCDTCFiltersPaletteFilters}"
+                        <TextBlock Grid.Column="0" Text="{DynamicResource LOCDTC.Settings.Filters.Stage.Palette}"
                                    VerticalAlignment="Center" />
 
                         <c:HelpIcon Grid.Column="1" VerticalAlignment="Center"
-                                    HelpToolTip="{DynamicResource LOCDTCFiltersPaletteFiltersHint}" />
+                                    HelpToolTip="{DynamicResource LOCDTC.Settings.Filters.Stage.Palette.Hint}" />
 
                         <rl:RankableToolbarHeader
                             Grid.Column="2" VerticalAlignment="Center"
@@ -148,7 +148,7 @@
 
                             <rl:RankableToolbarHeader.AdditionalButtons>
                                 <Button Content="⏻"
-                                        ToolTip="{DynamicResource LOCDTCFiltersEnableDisableFilterButtonHint}"
+                                        ToolTip="{DynamicResource LOCDTC.Settings.Filters.Button.DisableFilter.Hint}"
                                         Command="{Binding UpdatePaletteFilterEnabledCommand}"/>
                             </rl:RankableToolbarHeader.AdditionalButtons>
                         </rl:RankableToolbarHeader>
@@ -173,11 +173,11 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Column="0" Text="{DynamicResource LOCDTCFiltersBrushFilters}"
+                        <TextBlock Grid.Column="0" Text="{DynamicResource LOCDTC.Settings.Filters.Stage.Brush}"
                                    VerticalAlignment="Center" />
 
                         <c:HelpIcon Grid.Column="1" VerticalAlignment="Center"
-                                    HelpToolTip="{DynamicResource LOCDTCFiltersBrushFiltersHint}" />
+                                    HelpToolTip="{DynamicResource LOCDTC.Settings.Filters.Stage.Brush.Hint}" />
 
                         <rl:RankableToolbarHeader
                             Grid.Column="2" VerticalAlignment="Center"
@@ -187,7 +187,7 @@
                             AddCommand="{Binding AddBrushFilterCommand}">
                             <rl:RankableToolbarHeader.AdditionalButtons>
                                 <Button Content="⏻"
-                                        ToolTip="{DynamicResource LOCDTCFiltersEnableDisableFilterButtonHint}"
+                                        ToolTip="{DynamicResource LOCDTC.Settings.Filters.Button.DisableFilter.Hint}"
                                         Command="{Binding UpdateBrushFilterEnabledCommand}"/>
                             </rl:RankableToolbarHeader.AdditionalButtons>
                         </rl:RankableToolbarHeader>

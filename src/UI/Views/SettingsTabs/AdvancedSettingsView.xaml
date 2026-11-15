@@ -22,14 +22,14 @@
                     CornerRadius="{StaticResource Layout.Border.Radius}"
                     BorderBrush="{DynamicResource WarningBrush}">
                 <TextBlock Margin="{DynamicResource Layout.Padding.Box}" TextWrapping="Wrap"
-                           Text="{DynamicResource LOCDTCAdvancedWarning}" />
+                           Text="{DynamicResource LOCDTC.Settings.Advanced.Warning}" />
             </Border>
 
             <GroupBox Margin="{StaticResource Layout.Spacing.Section}">
                 <GroupBox.Header>
                     <StackPanel Orientation="Horizontal"
                                 Margin="{StaticResource Layout.Padding.GroupBox}">
-                        <TextBlock Text="{DynamicResource LOCDTCAdvancedGeneralTitle}"
+                        <TextBlock Text="{DynamicResource LOCDTC.Settings.Advanced.General.Title}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </GroupBox.Header>
@@ -41,8 +41,8 @@
                         </Grid.ColumnDefinitions>
 
                         <Button Grid.Row="0" Grid.Column="0"
-                                Content="{DynamicResource LOCDTCAdvancedGeneralResetSettingsButton}"
-                                ToolTip="{DynamicResource LOCDTCAdvancedGeneralResetSettingsButtonHint}"
+                                Content="{DynamicResource LOCDTC.Settings.Advanced.General.Button.ResetSettings}"
+                                ToolTip="{DynamicResource LOCDTC.Settings.Advanced.General.Button.ResetSettings.Hint}"
                                 Command="{Binding ResetSettingsCommand}"
                                 Margin="{StaticResource Layout.Spacing.Item}"
                                 VerticalAlignment="Center" />
@@ -54,7 +54,7 @@
                 <GroupBox.Header>
                     <StackPanel Orientation="Horizontal"
                                 Margin="{StaticResource Layout.Padding.GroupBox}">
-                        <TextBlock Text="{DynamicResource LOCDTCAdvancedCacheTitle}"
+                        <TextBlock Text="{DynamicResource LOCDTC.Settings.Advanced.Cache.Title}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </GroupBox.Header>
@@ -73,14 +73,14 @@
                         </Grid.RowDefinitions>
 
                         <TextBlock Grid.Row="0" Grid.Column="0"
-                                   Text="{DynamicResource LOCDTCAdvancedCacheDisable}"
+                                   Text="{DynamicResource LOCDTC.Settings.Advanced.Cache.Option.DisableCache}"
                                    VerticalAlignment="Center"
                                    Margin="{StaticResource Layout.Spacing.Item}" />
                         <CheckBox Grid.Row="0" Grid.Column="2" IsChecked="{Binding Settings.CacheDisabled}"
                                   Margin="{StaticResource Layout.Spacing.ItemBetween}" />
 
                         <TextBlock Grid.Row="1" Grid.Column="0"
-                                   Text="{DynamicResource LOCDTCAdvancedCacheCount}"
+                                   Text="{DynamicResource LOCDTC.Settings.Advanced.Cache.Count}"
                                    VerticalAlignment="Center"
                                    Margin="{StaticResource Layout.Spacing.Item}" />
                         <TextBlock Grid.Row="1" Grid.Column="1"
@@ -89,13 +89,13 @@
                                    HorizontalAlignment="Right"
                                    Margin="{StaticResource Layout.Spacing.Item}" />
                         <Button Grid.Row="1" Grid.Column="2"
-                                Content="{DynamicResource LOCDTCAdvancedCacheClear}"
+                                Content="{DynamicResource LOCDTC.Settings.Advanced.Cache.Button.Clear}"
                                 Command="{Binding ClearCacheCommand}"
                                 Margin="{StaticResource Layout.Spacing.ItemBetween}"
                                 VerticalAlignment="Center" />
                     </Grid>
 
-                    <Expander Header="{DynamicResource LOCDTCAdvancedCacheGames}"
+                    <Expander Header="{DynamicResource LOCDTC.Settings.Advanced.Cache.Games.Title}"
                               Visibility="{Binding GamesAreCached, Converter={StaticResource BoolToVis}}">
                         <ListBox ItemsSource="{Binding CachedGames}"
                                  HorizontalAlignment="Stretch"
@@ -120,7 +120,7 @@
                                                 Command="{Binding DataContext.RemoveCachedGameCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                 CommandParameter="{Binding}"
                                                 VerticalAlignment="Center"
-                                                ToolTip="{DynamicResource LOCDTCAdvancedCacheRemoveSingleGameHint}" />
+                                                ToolTip="{DynamicResource LOCDTC.Settings.Advanced.Cache.Games.Button.RemoveGame.Hint}" />
                                     </Grid>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
@@ -133,7 +133,7 @@
                 <GroupBox.Header>
                     <StackPanel Orientation="Horizontal"
                                 Margin="{StaticResource Layout.Padding.GroupBox}">
-                        <TextBlock Text="{DynamicResource LOCDTCAdvancedSchemeEngineTitle}"
+                        <TextBlock Text="{DynamicResource LOCDTC.Settings.Advanced.SchemeEngine.Title}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </GroupBox.Header>
@@ -152,35 +152,35 @@
 
 
                     <Button Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
-                            Content="{DynamicResource LOCDTCAdvancedAdvancedOpenSchemesFolderButton}"
+                            Content="{DynamicResource LOCDTC.Settings.Advanced.SchemeEngine.Button.OpenFolder}"
                             Command="{Binding OpenSchemesFolderCommand}"
                             Margin="{StaticResource Layout.Spacing.Item}"
                             VerticalAlignment="Center" />
 
                     <Button Grid.Row="1" Grid.Column="0"
-                            Content="{DynamicResource LOCDTCAdvancedSchemeEngineSchemeSelectButton}"
-                            ToolTip="{DynamicResource LOCDTCAdvancedSchemeEngineSchemeSelectButtonHint}"
+                            Content="{DynamicResource LOCDTC.Settings.Advanced.SchemeEngine.Button.Reselect}"
+                            ToolTip="{DynamicResource LOCDTC.Settings.Advanced.SchemeEngine.Button.Reselect.Hint}"
                             Command="{Binding SchemeSelectCommand}"
                             Margin="{StaticResource Layout.Spacing.Item}"
                             VerticalAlignment="Center" />
 
                     <Button Grid.Row="1" Grid.Column="1"
-                            Content="{DynamicResource LOCDTCAdvancedSchemeEngineThemeSchemeClearButton}"
-                            ToolTip="{DynamicResource LOCDTCAdvancedSchemeEngineThemeSchemeClearButtonHint}"
+                            Content="{DynamicResource LOCDTC.Settings.Advanced.SchemeEngine.Button.ClearThemeSchemeLink}"
+                            ToolTip="{DynamicResource LOCDTC.Settings.Advanced.SchemeEngine.Button.ClearThemeSchemeLink.Hint}"
                             Command="{Binding ClearSchemeThemeCombinationsCommand}"
                             Margin="{StaticResource Layout.Spacing.ItemBetween}"
                             VerticalAlignment="Center" />
 
                     <Button Grid.Row="2" Grid.Column="0"
-                            Content="{DynamicResource LOCDTCAdvancedSchemeEngineReprepareButton}"
-                            ToolTip="{DynamicResource LOCDTCAdvancedSchemeEngineReprepareButtonHint}"
+                            Content="{DynamicResource LOCDTC.Settings.Advanced.SchemeEngine.Button.Prepare}"
+                            ToolTip="{DynamicResource LOCDTC.Settings.Advanced.SchemeEngine.Button.Prepare.Hint}"
                             Command="{Binding ReprepareSchemesCommand}"
                             Margin="{StaticResource Layout.Spacing.Item}"
                             VerticalAlignment="Center" />
 
                     <Button Grid.Row="2" Grid.Column="1"
-                            Content="{DynamicResource LOCDTCAdvancedSchemeEngineRefreshBrushesButton}"
-                            ToolTip="{DynamicResource LOCDTCAdvancedSchemeEngineRefreshBrushesButtonHint}"
+                            Content="{DynamicResource LOCDTC.Settings.Advanced.SchemeEngine.Button.RefreshBrushes}"
+                            ToolTip="{DynamicResource LOCDTC.Settings.Advanced.SchemeEngine.Button.RefreshBrushes.Hint}"
                             Command="{Binding RefreshBrushesCommand}"
                             Margin="{StaticResource Layout.Spacing.ItemBetween}"
                             VerticalAlignment="Center" />
@@ -191,7 +191,7 @@
                 <GroupBox.Header>
                     <StackPanel Orientation="Horizontal"
                                 Margin="{StaticResource Layout.Padding.GroupBox}">
-                        <TextBlock Text="{DynamicResource LOCDTCAdvancedFilterRegistryTitle}"
+                        <TextBlock Text="{DynamicResource LOCDTC.Settings.Advanced.FilterRegistry.Title}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </GroupBox.Header>
@@ -203,15 +203,15 @@
                     </Grid.ColumnDefinitions>
 
                     <Button Grid.Row="0" Grid.Column="0"
-                            Content="{DynamicResource LOCDTCAdvancedFilterRegistryReloadFiltersButton}"
-                            ToolTip="{DynamicResource LOCDTCAdvancedFilterRegistryReloadFiltersButtonHint}"
+                            Content="{DynamicResource LOCDTC.Settings.Advanced.FilterRegistry.Button.ReloadFilters}"
+                            ToolTip="{DynamicResource LOCDTC.Settings.Advanced.FilterRegistry.Button.ReloadFilters.Hint}"
                             Command="{Binding ReloadFiltersCommand}"
                             Margin="{StaticResource Layout.Spacing.Item}"
                             VerticalAlignment="Center" />
 
                     <Button Grid.Row="0" Grid.Column="1"
-                            Content="{DynamicResource LOCDTCAdvancedFilterRegistryRefreshFilterInstancesButton}"
-                            ToolTip="{DynamicResource LOCDTCAdvancedFilterRegistryRefreshFilterInstancesButtonHint}"
+                            Content="{DynamicResource LOCDTC.Settings.Advanced.FilterRegistry.Button.RefreshInstances}"
+                            ToolTip="{DynamicResource LOCDTC.Settings.Advanced.FilterRegistry.Button.RefreshInstances.Hint}"
                             Command="{Binding RefreshFilterInstancesCommand}"
                             Margin="{StaticResource Layout.Spacing.ItemBetween}"
                             VerticalAlignment="Center" />

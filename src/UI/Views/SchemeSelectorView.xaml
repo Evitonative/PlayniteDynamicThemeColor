@@ -39,7 +39,7 @@
                           Margin="{StaticResource Layout.Spacing.Expander}">
                     <ListView.View>
                         <GridView>
-                            <GridViewColumn Header="{DynamicResource LOCDTCSchemeSelectColumnSchemeName}" Width="250">
+                            <GridViewColumn Header="{DynamicResource LOCDTC.Dialog.SchemeSelect.ListView.Column.SchemeName}" Width="250">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type model:RegisteredColorScheme}">
                                         <TextBlock Text="{Binding Scheme.DisplayName}"
@@ -48,7 +48,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <GridViewColumn Header="{DynamicResource LOCDTCGenericColumnAuthor}" Width="130">
+                            <GridViewColumn Header="{DynamicResource LOCDTC.Generic.ListView.Column.Author}" Width="130">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type model:RegisteredColorScheme}">
                                         <TextBlock Text="{Binding AuthorDisplay}"
@@ -57,7 +57,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <GridViewColumn Header="{DynamicResource LOCDTCGenericColumnVersion}" Width="70">
+                            <GridViewColumn Header="{DynamicResource LOCDTC.Generic.ListView.Column.Version}" Width="70">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type model:RegisteredColorScheme}">
                                         <TextBlock Text="{Binding Scheme.Version}"
@@ -80,20 +80,20 @@
             <StackPanel Grid.Column="0"
                         Orientation="Horizontal"
                         VerticalAlignment="Center">
-                <CheckBox Content="{DynamicResource LOCDTCSchemeSelectRememberChoice}"
+                <CheckBox Content="{DynamicResource LOCDTC.Dialog.SchemeSelect.Option.RememberChoice}"
                           IsChecked="{Binding RememberChoice, Mode=TwoWay}"
                           VerticalAlignment="Center" />
-                <c:HelpIcon HelpToolTip="{DynamicResource LOCDTCSchemeSelectRememberChoiceHint}" />
+                <c:HelpIcon HelpToolTip="{DynamicResource LOCDTC.Dialog.SchemeSelect.Option.RememberChoice.Hint}" />
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="{DynamicResource LOCDTCGenericSelect}"
+                <Button Content="{DynamicResource LOCDTC.Generic.Button.Select}"
                         IsDefault="True"
                         Width="80"
                         Command="{Binding SelectCommand}"
                         CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
 
-                <Button Content="{DynamicResource LOCDTCGenericCancel}"
+                <Button Content="{DynamicResource LOCDTC.Generic.Button.Cancel}"
                         IsCancel="True"
                         Margin="{StaticResource Layout.Spacing.Between}"
                         Width="80" />

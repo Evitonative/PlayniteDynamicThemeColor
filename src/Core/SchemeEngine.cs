@@ -282,7 +282,7 @@ public class SchemeEngine {
             ShowCloseButton = true,
         });
 
-        window.Title = ResourceProvider.GetString("LOCDTCSchemeSelectWindowTitle");
+        window.Title = ResourceProvider.GetString("LOCDTC.Dialog.SchemeSelect.Title");
         window.Width = 550;
         window.SizeToContent = SizeToContent.Height;
         window.MinHeight = 200;

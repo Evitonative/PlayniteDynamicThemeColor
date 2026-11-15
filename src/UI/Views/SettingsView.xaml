@@ -16,19 +16,19 @@
     </UserControl.Resources>
 
     <TabControl>
-        <TabItem Header="{DynamicResource LOCDTCTabGeneral}">
+        <TabItem Header="{DynamicResource LOCDTC.Settings.Tab.General}">
             <tabs:GeneralSettingsView DataContext="{Binding General}" />
         </TabItem>
 
-        <TabItem Header="{DynamicResource LOCDTCTabSchemes}">
+        <TabItem Header="{DynamicResource LOCDTC.Settings.Tab.Schemes}">
             <tabs:SchemeSettingsView DataContext="{Binding Schemes}" />
         </TabItem>
 
-        <TabItem Header="{DynamicResource LOCDTCTabFilters}">
+        <TabItem Header="{DynamicResource LOCDTC.Settings.Tab.Filters}">
             <tabs:FilterSettingsView DataContext="{Binding Filters}" />
         </TabItem>
 
-        <TabItem Header="{DynamicResource LOCDTCTabAdvanced}">
+        <TabItem Header="{DynamicResource LOCDTC.Settings.Tab.Advanced}">
             <tabs:AdvancedSettingsView DataContext="{Binding Advanced}" />
         </TabItem>
     </TabControl>

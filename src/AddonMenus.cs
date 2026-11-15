@@ -16,14 +16,14 @@ namespace DynamicThemeColor;
 
 public partial class Addon {
     public override IEnumerable<GameMenuItem> GetGameMenuItems(GetGameMenuItemsArgs menuItemsArgs) {
-        string menuRoot = ResourceProvider.GetString("LOCDTCGenericDTC");
+        string menuRoot = ResourceProvider.GetString("LOCDTC.Generic.AddonName");
 
         Guid? blacklistFilterId = typeof(BlacklistFilter).GetCustomAttribute<SchemeFilterAttribute>()?.FilterId;
         Guid? whitelistFilterId = typeof(WhitelistFilter).GetCustomAttribute<SchemeFilterAttribute>()?.FilterId;
         Guid? seedOverrideFilterId = typeof(OverrideSeedFilter).GetCustomAttribute<SchemeFilterAttribute>()?.FilterId;
 
         yield return new GameMenuItem {
-            Description = ResourceProvider.GetString("LOCDTCContextCopyGameId"),
+            Description = ResourceProvider.GetString("LOCDTC.Context.Game.Option.CopyGameId"),
             Action = (args) => {
                 Guid? selectedGame = args.Games.FirstOrDefault()?.Id;
                 if (selectedGame == null) return;
@@ -33,13 +33,13 @@ public partial class Addon {
         };
 
         if (blacklistFilterId.HasValue)
-            yield return GetBlackWhitelistGameMenuItem(blacklistFilterId.Value, "Blacklist", menuRoot);
+            yield return GetBlackWhitelistGameMenuItem(blacklistFilterId.Value, "LOCDTC.Context.Game.Option.Filtering.Blacklist", menuRoot);
 
         if (whitelistFilterId.HasValue)
-            yield return GetBlackWhitelistGameMenuItem(whitelistFilterId.Value, "Whitelist", menuRoot);
+            yield return GetBlackWhitelistGameMenuItem(whitelistFilterId.Value, "LOCDTC.Context.Game.Option.Filtering.Whitelist", menuRoot);
 
         if (seedOverrideFilterId.HasValue) yield return new GameMenuItem {
-            Description = ResourceProvider.GetString("LOCDTCContextOverrideGameSeed"),
+            Description = ResourceProvider.GetString("LOCDTC.Context.Game.Option.SeedColor.Title"),
             Action = (args) => {
                 Game game = args.Games.FirstOrDefault();
                 if (game == null) return;
@@ -56,8 +56,8 @@ public partial class Addon {
 
                 if (exists) {
                     MessageBoxResult result = PlayniteApi.Dialogs.ShowMessage(
-                        ResourceProvider.GetString("LOCDTCContextOverrideGameSeedPreviousFound"),
-                        ResourceProvider.GetString("LOCDTCContextOverrideGameSeed"),
+                        ResourceProvider.GetString("LOCDTC.Context.Game.Option.SeedColor.Duplicate"),
+                        ResourceProvider.GetString("LOCDTC.Context.Game.Option.SeedColor.Title"),
                         MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
 
                     if (result != MessageBoxResult.Yes) return;
@@ -101,25 +101,25 @@ public partial class Addon {
 
     private GameMenuItem GetBlackWhitelistGameMenuItem(Guid filterId, string translationKey, string menuRoot) {
         return new GameMenuItem {
-            Description = ResourceProvider.GetString($"LOCDTCContext{translationKey}Game"),
+            Description = ResourceProvider.GetString(translationKey),
             Action = (args) => {
                 bool shiftHeld = Keyboard.IsKeyDown(Key.LeftShift) || Keyboard.IsKeyDown(Key.RightShift);
                 bool? result = AddListFilter(
                     filterId,
                     args.Games.FirstOrDefault(),
-                    ResourceProvider.GetString($"LOCDTCContext{translationKey}Game"),
-                    ResourceProvider.GetString($"LOCDTCContext{translationKey}GameDuplicate"));
+                    ResourceProvider.GetString(translationKey),
+                    ResourceProvider.GetString($"{translationKey}.Duplicate"));
                 switch (result) {
                     case true:
                         if (!shiftHeld) PlayniteApi.Dialogs.ShowMessage(
-                            ResourceProvider.GetString($"LOCDTCContext{translationKey}GameAdded"),
-                            ResourceProvider.GetString($"LOCDTCContext{translationKey}Game"),
+                            $"{ResourceProvider.GetString($"{translationKey}.Success")}\n\n{ResourceProvider.GetString("LOCDTC.Context.Game.Option.Filtering.Success.SkipNote")}",
+                            ResourceProvider.GetString(translationKey),
                             MessageBoxButton.OK, MessageBoxImage.Information);
                         return;
                     case false:
                         PlayniteApi.Dialogs.ShowMessage(
-                            ResourceProvider.GetString($"LOCDTCContext{translationKey}GameFailed"),
-                            ResourceProvider.GetString($"LOCDTCContext{translationKey}Game"),
+                            ResourceProvider.GetString($"{translationKey}.Failed"),
+                            ResourceProvider.GetString(translationKey),
                             MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     case null:

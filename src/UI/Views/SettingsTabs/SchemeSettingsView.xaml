@@ -17,7 +17,7 @@
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="{StaticResource Layout.Spacing.Root}">
-            <TextBlock Text="{DynamicResource LOCDTCActiveSchemes}" Margin="{StaticResource Layout.Spacing.Item}" />
+            <TextBlock Text="{DynamicResource LOCDTC.Settings.Schemes.ActiveSchemes}" Margin="{StaticResource Layout.Spacing.Item}" />
             <ItemsControl ItemsSource="{Binding ActiveSchemes}"
                           Margin="{DynamicResource Layout.Spacing.Section}">
                 <ItemsControl.ItemTemplate>
@@ -29,7 +29,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <Expander Header="{DynamicResource LOCDTCOtherSchemes}"
+            <Expander Header="{DynamicResource LOCDTC.Settings.Schemes.OtherSchemes}"
                       Visibility="{Binding HasOtherSchemes, Converter={StaticResource BoolToVis}}">
                 <ItemsControl ItemsSource="{Binding OtherSchemes}" Margin="{StaticResource Layout.Spacing.Expander}">
                     <ItemsControl.ItemTemplate>

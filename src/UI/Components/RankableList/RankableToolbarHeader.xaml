@@ -28,7 +28,7 @@
 
         <Button Grid.Column="0" Content="+"
                 Style="{StaticResource ToolbarButton}"
-                ToolTip="{DynamicResource LOCDTCGenericAddItem}"
+                ToolTip="{DynamicResource LOCDTC.Generic.Button.AddItem.Hint}"
                 Margin="{StaticResource Layout.Spacing.BetweenTrailing}"
                 Visibility="{Binding AddingEnabled, ElementName=Root, Converter={StaticResource BoolToVis}}"
                 Command="{Binding AddCommand, ElementName=Root}">
@@ -36,7 +36,7 @@
 
         <Button Grid.Column="1" Content="-"
                 Style="{StaticResource ToolbarButton}"
-                ToolTip="{DynamicResource LOCDTCGenericRemoveItem}"
+                ToolTip="{DynamicResource LOCDTC.Generic.Button.RemoveItem.Hint}"
                 Foreground="{DynamicResource WarningBrush}"
                 Margin="{StaticResource Layout.Spacing.BetweenTrailing}"
                 Visibility="{Binding RemovingEnabled, ElementName=Root, Converter={StaticResource BoolToVis}}"
@@ -44,7 +44,7 @@
 
         <Button Grid.Column="2" Content="🖉"
                 Style="{StaticResource ToolbarButton}"
-                ToolTip="{DynamicResource LOCDTCGenericEditItem}"
+                ToolTip="{DynamicResource LOCDTC.Generic.Button.EditItem.Hint}"
                 Margin="{StaticResource Layout.Spacing.BetweenTrailing}"
                 Visibility="{Binding EditingEnabled, ElementName=Root, Converter={StaticResource BoolToVis}}"
                 Command="{Binding EditCommand, ElementName=Root}" />
@@ -67,14 +67,14 @@
 
         <Button Grid.Column="4" Content="▴"
                 Style="{StaticResource ToolbarButton}"
-                ToolTip="{DynamicResource LOCDTCAssetPriorityMoveUpHint}"
+                ToolTip="{DynamicResource LOCDTC.Settings.AssetPriority.MoveUp.Hint}"
                 Margin="{StaticResource Layout.Spacing.BetweenTrailing}"
                 Visibility="{Binding ReorderingEnabled, ElementName=Root, Converter={StaticResource BoolToVis}}"
                 Command="{Binding MoveUpCommand, ElementName=Root}" />
 
         <Button Grid.Column="5" Content="▾"
                 Style="{StaticResource ToolbarButton}"
-                ToolTip="{DynamicResource LOCDTCAssetPriorityMoveDownHint}"
+                ToolTip="{DynamicResource LOCDTC.Settings.AssetPriority.MoveDown.Hint}"
                 Visibility="{Binding ReorderingEnabled, ElementName=Root, Converter={StaticResource BoolToVis}}"
                 Command="{Binding MoveDownCommand, ElementName=Root}" />
     </Grid>
