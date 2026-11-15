@@ -125,7 +125,7 @@ public class ColorScheme {
         ///  The theme is a fullscreen theme.
         /// </summary>
         [JsonProperty("fullscreen")]
-        public bool Fullscreen { get; set; } = false;
+        public bool Fullscreen { get; set; }
     }
 
     /// <summary>
@@ -154,11 +154,15 @@ public class ColorScheme {
     }
 
     /// <summary>
-    /// Transparent color
+    /// Transparent Brush
     /// </summary>
     public class TransparentColor : IColorReference {
         public ColorReferenceType Type => ColorReferenceType.Transparent;
-        public int Alpha { get; set; } = 0;
+        [JsonIgnore]
+        public int Alpha {
+            get => 0;
+            set { }
+        }
     }
 
     /// <summary>

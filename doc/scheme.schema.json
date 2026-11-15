@@ -8,32 +8,40 @@
         "$schema": {
             "type": "string"
         },
+        "id": {
+            "description": "A unique identifier of the scheme (UUID v4).",
+            "type": "string",
+            "format": "uuid"
+        },
         "displayName": {
-            "description": "The name show to the user",
+            "description": "Name of the scheme shown to the user.",
             "type": "string"
         },
-        "theme": {
-            "description": "The name of the playnite theme.",
-            "type": "string"
-        },
-        "fullscreen": {
-            "description": "The theme is a fullscreen theme.",
-            "type": "boolean",
-            "default": false
+        "themes": {
+            "description": "Names of the supported Playnite themes.",
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/playnite-theme"
+            },
+            "minItems": 1
         },
         "author": {
             "description": "Author(s) of this theme.",
             "type": "array",
             "items": {
                 "$ref": "#/$defs/scheme-author"
-            }
+            },
+            "minItems": 1
         },
         "version": {
             "description": "Version of this theme.",
             "type": "integer"
         },
         "inherits": {
-            "$ref": "#/$defs/scheme-dependency"
+            "description": "ID of the scheme this scheme depends on.",
+            "type": [ "string", "null" ],
+            "format": "uuid",
+            "default": null
         },
         "variables": {
             "description": "Variables used by scheme.",
@@ -51,17 +59,17 @@
             "patternProperties": {
                 "^.+$": {
                     "allOf": [
-                        { "$ref": "#/$defs/color-reference"},
+                        { "$ref": "#/$defs/color-reference" },
                         {
                             "type": "object",
                             "properties": {
                                 "optional": {
-                                    "description": "This value should have a settings option to disable it.",
+                                    "description": "Optional config for a brush",
                                     "type": [ "object", "null" ],
                                     "default": null,
                                     "properties": {
                                         "label": {
-                                            "description": "Label of the settings option",
+                                            "description": "Label of the settings option.",
                                             "type": "string",
                                             "minLength": 1
                                         },
@@ -83,34 +91,31 @@
             "additionalProperties": false
         }
     },
-    "required": [ "theme", "author", "version" ],
+    "required": [ "themes", "author", "version" ],
     "additionalProperties": false,
     "$defs": {
+        "playnite-theme": {
+            "description": "Representation of a Playnite theme.",
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "Name of the Theme.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "fullscreen": {
+                    "description": "The theme is a fullscreen theme.",
+                    "type": "boolean",
+                    "default": false
+                }
+            },
+            "required": [ "name" ],
+            "additionalProperties": false
+        },
         "scheme-author": {
             "description": "Name of the author",
             "type": "string",
             "minLength": 1
-        },
-        "scheme-dependency": {
-            "description": "A scheme for a theme depended on by another scheme.",
-            "type": "object",
-            "properties": {
-                "theme": {
-                    "description": "The theme the scheme supports",
-                    "type": "string"
-                },
-                "min-version": {
-                    "description": "The minimum required version of the scheme.",
-                    "type": "integer"
-                },
-                "author": {
-                    "description": "Array of authors of the dependent theme.",
-                    "type": "array",
-                    "items": { "$ref": "#/$defs/scheme-author" }
-                }
-            },
-            "required": [ "theme" ],
-            "additionalProperties": false
         },
         "color-reference": {
             "oneOf": [
@@ -130,17 +135,20 @@
                     "const": "hex"
                 },
                 "value": {
+                    "description": "Value of the HEX color.",
                     "type": "string",
                     "pattern": "^#[a-fA-F0-9]{6}$"
                 },
                 "alpha": {
+                    "description": "Alpha must be between 0 and 100.",
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 100,
                     "default": 100
                 }
             },
-            "required": [ "type", "value" ]
+            "required": [ "type", "value" ],
+            "additionalProperties": false
         },
         "transparent": {
             "description": "Transparent Brush",
@@ -151,7 +159,8 @@
                     "const": "transparent"
                 }
             },
-            "required": [ "type" ]
+            "required": [ "type" ],
+            "additionalProperties": false
         },
         "material-color": {
             "description": "Material color",
@@ -162,26 +171,29 @@
                     "const": "material"
                 },
                 "palette": {
+                    "description": "The Material You palette.",
                     "type": "string",
                     "enum": [ "Neutral", "NeutralVariant", "Primary", "Secondary", "Tertiary" ]
                 },
                 "value": {
+                    "description": "The value of the color in the palette. Range 0 - 100.",
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 100
                 },
                 "alpha": {
+                    "description": "Alpha must be between 0 and 100.",
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 100,
                     "default": 100
                 }
             },
-            "required": [ "type", "palette","value" ],
+            "required": [ "type", "palette", "value" ],
             "additionalProperties": false
         },
         "variable-reference": {
-            "description": "Reference to another variable",
+            "description": "Reference to a color variable",
             "type": "object",
             "properties": {
                 "type": {
@@ -189,10 +201,12 @@
                     "const": "variable"
                 },
                 "variable": {
+                    "description": "Name of the Variable.",
                     "type": "string",
                     "pattern": "^[a-zA-Z0-9-_]+$"
                 },
                 "alpha": {
+                    "description": "Alpha must be between 0 and 100.",
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 100,
