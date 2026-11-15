@@ -162,9 +162,9 @@ public class SchemeEngine {
 
         List<RegisteredColorScheme> candidates = [
             .. RegisteredSchemes.Values
-                .Where(s => s.Scheme.Fullscreen == fullscreenEnabled)
                 .Where(s => s.Scheme.Themes.Any(supportedTheme =>
-                    currentTheme.IndexOf(supportedTheme, StringComparison.OrdinalIgnoreCase) >= 0)),
+                    currentTheme.IndexOf(supportedTheme.Name, StringComparison.OrdinalIgnoreCase) >= 0 &&
+                    supportedTheme.Fullscreen == fullscreenEnabled)),
         ];
 
         if (candidates.Count > 1 || forceUserColorPick) {

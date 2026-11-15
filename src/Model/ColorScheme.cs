@@ -32,13 +32,7 @@ public class ColorScheme {
     /// Names of the supported Playnite themes.
     /// </summary>
     [JsonProperty("themes", Required = Required.Always)]
-    public string[] Themes { get; set; }
-
-    /// <summary>
-    /// The theme is a fullscreen theme.
-    /// </summary>
-    [JsonProperty("fullscreen")]
-    public bool Fullscreen { get; set; }
+    public PlayniteTheme[] Themes { get; set; }
 
     /// <summary>
     /// Author(s) of this theme.
@@ -115,6 +109,23 @@ public class ColorScheme {
 
         errors.AddRange(innerResults.Select(r => $"{itemType} '{kvp.Key}': {r.ErrorMessage}"));
         isValid = false;
+    }
+
+    /// <summary>
+    ///  Representation of a Playnite theme.
+    /// </summary>
+    public class PlayniteTheme {
+        /// <summary>
+        /// Name of the Theme.
+        /// </summary>
+        [JsonProperty("name")]
+        public string Name { get; set; }
+
+        /// <summary>
+        ///  The theme is a fullscreen theme.
+        /// </summary>
+        [JsonProperty("fullscreen")]
+        public bool Fullscreen { get; set; } = false;
     }
 
     /// <summary>

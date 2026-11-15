@@ -2,7 +2,12 @@
     "$schema": "../../doc/scheme.schema.json",
     "id": "acf38ef2-09da-4e3e-a24a-8cd8719fb2bc",
     "displayName": "Default",
-    "themes": [ "default" ],
+    "themes": [
+        {
+            "name": "default",
+            "fullscreen": false
+        }
+    ],
     "fullscreen": false,
     "author": ["Evito"],
     "version": 1,

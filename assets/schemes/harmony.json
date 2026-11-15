@@ -2,7 +2,16 @@
     "$schema": "../../doc/scheme.schema.json",
     "id": "a26d3c54-b4cb-4343-b8f0-4bd612d60afe",
     "displayName": "Harmony",
-    "themes": [ "Harmony" ],
+    "themes": [
+        {
+            "name": "Harmony",
+            "fullscreen": false
+        },
+        {
+            "name": "Harmony_d49ef7bc-49de-4fd0-9a67-bd1f26b56047",
+            "fullscreen": false
+        }
+    ],
     "fullscreen": false,
     "author": [ "Evito" ],
     "version": 1,
