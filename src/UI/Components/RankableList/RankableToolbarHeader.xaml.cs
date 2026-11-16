@@ -1,6 +1,9 @@
-﻿using System.Collections.ObjectModel;
+﻿using System.Collections;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using DynamicThemeColor.Model;
 using Playnite.SDK;
@@ -24,13 +27,16 @@ public partial class RankableToolbarHeader {
         set { SetValue(AdditionalButtonsAlignmentProperty, value); }
     }
 
-    public static readonly DependencyProperty ListBodyProperty = DependencyProperty.Register(
-        nameof(ListBody), typeof(RankableListBody), typeof(RankableToolbarHeader), new PropertyMetadata(null));
+    public static readonly DependencyProperty TargetSelectorProperty = DependencyProperty.Register(
+        nameof(TargetSelector), typeof(Selector), typeof(RankableToolbarHeader),
+        new PropertyMetadata(null, OnTargetSelectorChanged));
 
-    public RankableListBody ListBody {
-        get { return (RankableListBody)GetValue(ListBodyProperty); }
-        set { SetValue(ListBodyProperty, value); }
+    public Selector TargetSelector {
+        get { return (Selector)GetValue(TargetSelectorProperty); }
+        set { SetValue(TargetSelectorProperty, value); }
     }
+
+    private IList TargetList => TargetSelector?.ItemsSource as IList;
 
     public ICommand RemoveCommand { get; }
     public ICommand EditCommand { get; }
@@ -38,7 +44,7 @@ public partial class RankableToolbarHeader {
     public ICommand MoveDownCommand { get; }
 
     public RankableToolbarHeader() {
-        AdditionalButtons = new ObservableCollection<Button>();
+        AdditionalButtons = [];
 
         RemoveCommand = new RelayCommand(RemoveItem, CanRemoveItem);
         EditCommand = new RelayCommand(EditItem, CanEditItem);
@@ -48,55 +54,88 @@ public partial class RankableToolbarHeader {
         InitializeComponent();
     }
 
+    private static void OnTargetSelectorChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) {
+        if (d is not RankableToolbarHeader) return;
+
+        if (e.OldValue is Selector oldSelector) {
+            oldSelector.SelectionChanged -= OnTargetSelectionChanged;
+        }
+        if (e.NewValue is Selector newSelector) {
+            newSelector.SelectionChanged += OnTargetSelectionChanged;
+        }
+        CommandManager.InvalidateRequerySuggested();
+    }
+
+    private static void OnTargetSelectionChanged(object sender, SelectionChangedEventArgs e) {
+        CommandManager.InvalidateRequerySuggested();
+    }
+
     private bool CanRemoveItem() =>
-        ListBody is { SelectedItem: not null, ItemsSource: not null } &&
-        ListBody.ItemsSource.Contains(ListBody.SelectedItem);
+        TargetSelector?.SelectedItem is { } item &&
+        TargetList is { } list &&
+        list.Contains(item);
 
     private void RemoveItem() {
-        if (ListBody?.ItemsSource is not { } list) return;
+        if (TargetList is not { } list||
+            TargetSelector?.SelectedItem is not { } item) return;
 
-        int idx = ListBody.ItemsSource.IndexOf(ListBody.SelectedItem);
+        int idx = list.IndexOf(item);
         if (idx < 0) return;
+
+        if (TargetSelector is DataGrid grid) {
+            grid.CancelEdit(DataGridEditingUnit.Row);
+        }
 
         list.RemoveAt(idx);
         if (list.Count > 0) {
             int newIdx = idx >= list.Count ? list.Count - 1 : idx;
-            ListBody.SelectedItem = list[newIdx];
-        } else ListBody.SelectedItem = null;
+            TargetSelector.SelectedItem = list[newIdx];
+        } else TargetSelector.SelectedItem = null;
     }
 
-    private bool CanEditItem() => ListBody?.SelectedItem is IEditableItem;
+    private bool CanEditItem() => TargetSelector?.SelectedItem is IEditableItem;
 
     private void EditItem() {
-        if (ListBody?.SelectedItem is not IEditableItem editable) return;
+        if (TargetSelector?.SelectedItem is not IEditableItem editable) return;
         editable.EditFilter();
     }
 
     private bool CanMoveItemUp() =>
-        ListBody is { SelectedItem: not null, ItemsSource: not null } &&
-        ListBody.ItemsSource.IndexOf(ListBody.SelectedItem) > 0;
+        TargetSelector?.SelectedItem is { } item &&
+        TargetList is { } list &&
+        list.IndexOf(item) > 0;
 
     private void MoveItemUp() {
-        if (ListBody == null) return;
-        object item = ListBody.SelectedItem;
-        int index = ListBody.ItemsSource.IndexOf(item);
-        if (index == 0 || ListBody.ItemsSource is not { } list) return;
+        if (TargetList is not { } list || TargetSelector?.SelectedItem is not { } item) return;
+        int index = list.IndexOf(item);
+        if (index <= 0) return;
+
+        if (TargetSelector is DataGrid grid) {
+            grid.CommitEdit(DataGridEditingUnit.Row, true);
+        }
+
         list.RemoveAt(index);
         list.Insert(index - 1, item);
-        ListBody.SelectedItem = item;
+        TargetSelector.SelectedItem = item;
     }
 
     private bool CanMoveItemDown() =>
-        ListBody is { SelectedItem: not null, ItemsSource: not null } &&
-        ListBody.ItemsSource.IndexOf(ListBody.SelectedItem) < ListBody.ItemsSource.Count - 1;
+        TargetSelector?.SelectedItem is { } item &&
+        TargetList is { } list &&
+        list.IndexOf(item) is >= 0 and var idx &&
+        idx < list.Count - 1;
 
     private void MoveItemDown() {
-        if (ListBody == null) return;
-        object item = ListBody.SelectedItem;
-        int index = ListBody.ItemsSource.IndexOf(item);
-        if (index < 0 || index >= ListBody.ItemsSource.Count - 1 || ListBody.ItemsSource is not { } list) return;
+        if (TargetList is not { } list || TargetSelector?.SelectedItem is not { } item) return;
+        int index = list.IndexOf(item);
+        if (index < 0 || index >= list.Count - 1) return;
+
+        if (TargetSelector is DataGrid grid) {
+            grid.CommitEdit(DataGridEditingUnit.Row, true);
+        }
+
         list.RemoveAt(index);
         list.Insert(index + 1, item);
-        ListBody.SelectedItem = item;
+        TargetSelector.SelectedItem = item;
     }
 }
