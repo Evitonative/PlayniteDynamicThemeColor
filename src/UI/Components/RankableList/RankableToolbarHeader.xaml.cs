@@ -1,26 +1,28 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Data;
 using System.Windows.Input;
-using DynamicThemeColor.Model;
+using DynamicThemeColor.Model.Filters;
 using Playnite.SDK;
 
 namespace DynamicThemeColor.UI.Components.RankableList;
 
 public partial class RankableToolbarHeader {
     public static readonly DependencyProperty AdditionalButtonsProperty = DependencyProperty.Register(
-        nameof(AdditionalButtons), typeof(ObservableCollection<Button>), typeof(RankableToolbarHeader), new PropertyMetadata(null));
+        nameof(AdditionalButtons), typeof(ObservableCollection<FrameworkElement>), typeof(RankableToolbarHeader),
+        new PropertyMetadata(null));
 
-    public ObservableCollection<Button> AdditionalButtons {
-        get => (ObservableCollection<Button>)GetValue(AdditionalButtonsProperty);
+    public ObservableCollection<FrameworkElement> AdditionalButtons {
+        get => (ObservableCollection<FrameworkElement>)GetValue(AdditionalButtonsProperty);
         set => SetValue(AdditionalButtonsProperty, value);
     }
 
     public static readonly DependencyProperty AdditionalButtonsAlignmentProperty = DependencyProperty.Register(
-        nameof(AdditionalButtonsAlignment), typeof(HorizontalAlignment), typeof(RankableToolbarHeader), new PropertyMetadata(HorizontalAlignment.Left));
+        nameof(AdditionalButtonsAlignment), typeof(HorizontalAlignment), typeof(RankableToolbarHeader),
+        new PropertyMetadata(HorizontalAlignment.Left));
 
     public HorizontalAlignment AdditionalButtonsAlignment {
         get { return (HorizontalAlignment)GetValue(AdditionalButtonsAlignmentProperty); }
@@ -93,11 +95,11 @@ public partial class RankableToolbarHeader {
         } else TargetSelector.SelectedItem = null;
     }
 
-    private bool CanEditItem() => TargetSelector?.SelectedItem is IEditableItem;
+    private bool CanEditItem() => TargetSelector?.SelectedItem is IEditableItem editable && editable.CanEdit();
 
     private void EditItem() {
         if (TargetSelector?.SelectedItem is not IEditableItem editable) return;
-        editable.EditFilter();
+        editable.Edit();
     }
 
     private bool CanMoveItemUp() =>
@@ -137,5 +139,18 @@ public partial class RankableToolbarHeader {
         list.RemoveAt(index);
         list.Insert(index + 1, item);
         TargetSelector.SelectedItem = item;
+    }
+
+    private void AdditionalButtons_Updated(object sender, DataTransferEventArgs e) {
+        if (sender is not ItemsControl itemsControl) return;
+
+        double minWidth = (double)itemsControl.FindResource("ToolbarButtonWidth");
+        Thickness margin = (Thickness)itemsControl.FindResource("Layout.Spacing.BetweenTrailing");
+
+        foreach (object item in itemsControl.Items) {
+            if (itemsControl.ItemContainerGenerator.ContainerFromItem(item) is not FrameworkElement element) continue;
+            element.MinWidth = minWidth;
+            element.Margin = margin;
+        }
     }
 }

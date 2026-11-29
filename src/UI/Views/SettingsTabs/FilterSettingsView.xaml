@@ -63,7 +63,7 @@
                         <rl:RankableToolbarHeader
                             Grid.Column="2" VerticalAlignment="Center"
                             Margin="{StaticResource Layout.Spacing.Between}"
-                            ListBody="{Binding ElementName=GameListBody}"
+                            TargetSelector="{Binding ElementName=GameListBody}"
                             EditingEnabled="True" RemovingEnabled="True"
                             AddCommand="{Binding AddGameFilterCommand}">
 
@@ -103,7 +103,7 @@
                         <rl:RankableToolbarHeader
                             Grid.Column="2" VerticalAlignment="Center"
                             Margin="{StaticResource Layout.Spacing.Between}"
-                            ListBody="{Binding ElementName=SeedListBody}"
+                            TargetSelector="{Binding ElementName=SeedListBody}"
                             EditingEnabled="True" RemovingEnabled="True"
                             AddCommand="{Binding AddSeedFilterCommand}">
                             <rl:RankableToolbarHeader.AdditionalButtons>
@@ -142,7 +142,7 @@
                         <rl:RankableToolbarHeader
                             Grid.Column="2" VerticalAlignment="Center"
                             Margin="{StaticResource Layout.Spacing.Between}"
-                            ListBody="{Binding ElementName=PaletteListBody}"
+                            TargetSelector="{Binding ElementName=PaletteListBody}"
                             EditingEnabled="True" RemovingEnabled="True"
                             AddCommand="{Binding AddPaletteFilterCommand}">
 
@@ -182,7 +182,7 @@
                         <rl:RankableToolbarHeader
                             Grid.Column="2" VerticalAlignment="Center"
                             Margin="{StaticResource Layout.Spacing.Between}"
-                            ListBody="{Binding ElementName=BrushesListBody}"
+                            TargetSelector="{Binding ElementName=BrushesListBody}"
                             EditingEnabled="True" RemovingEnabled="True"
                             AddCommand="{Binding AddBrushFilterCommand}">
                             <rl:RankableToolbarHeader.AdditionalButtons>

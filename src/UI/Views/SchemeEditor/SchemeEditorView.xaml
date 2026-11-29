@@ -1,0 +1,327 @@
+<UserControl x:Class="DynamicThemeColor.UI.Views.SchemeEditor.SchemeEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:vm="clr-namespace:DynamicThemeColor.UI.ViewModels.SchemeEditor"
+             xmlns:c="clr-namespace:DynamicThemeColor.UI.Components"
+             xmlns:rl="clr-namespace:DynamicThemeColor.UI.Components.RankableList"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:SchemeEditorViewModel}"
+             d:Height="450" d:Width="800">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary
+                    Source="pack://application:,,,/DynamicThemeColor;component/src/UI/Resources/SharedResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <UserControl.InputBindings>
+        <KeyBinding Key="S" Modifiers="Ctrl" Command="ApplicationCommands.Save" />
+        <KeyBinding Key="S" Modifiers="Ctrl+Shift" Command="ApplicationCommands.SaveAs" />
+        <KeyBinding Key="O" Modifiers="Ctrl" Command="ApplicationCommands.Open" />
+        <KeyBinding Key="Q" Modifiers="Ctrl" Command="ApplicationCommands.Close" />
+    </UserControl.InputBindings>
+
+    <UserControl.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Save"
+                        CanExecute="SaveCommand_CanExecute"
+                        Executed="SaveCommand_Executed" />
+        <CommandBinding Command="ApplicationCommands.SaveAs"
+                        CanExecute="SaveAsCommand_CanExecute"
+                        Executed="SaveAsCommand_Executed" />
+        <CommandBinding Command="ApplicationCommands.Open"
+                        CanExecute="OpenCommand_CanExecute"
+                        Executed="OpenCommand_Executed" />
+        <CommandBinding Command="ApplicationCommands.Close"
+                        CanExecute="CloseCommand_CanExecute"
+                        Executed="CloseCommand_Executed" />
+    </UserControl.CommandBindings>
+
+    <Grid Margin="{StaticResource Layout.Spacing.Root}"
+          HorizontalAlignment="Stretch"
+          VerticalAlignment="Stretch">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="2*" />
+        </Grid.RowDefinitions>
+
+        <Menu Grid.Row="0" Margin="{StaticResource Layout.Spacing.Section}">
+            <MenuItem Header="{DynamicResource LOCDTC.Generic.Menu.File}">
+                <MenuItem Header="{DynamicResource LOCDTC.Generic.Button.Save}"
+                          Command="ApplicationCommands.Save"
+                          InputGestureText="{DynamicResource LOCDTC.Generic.Menu.Keybinds.Save}" />
+                <MenuItem Header="{DynamicResource LOCDTC.Generic.Button.SaveAs}"
+                          Command="ApplicationCommands.SaveAs"
+                          InputGestureText="{DynamicResource LOCDTC.Generic.Menu.Keybinds.SaveAs}" />
+                <MenuItem Header="{DynamicResource LOCDTC.Generic.Button.Open}"
+                          Command="ApplicationCommands.Open"
+                          InputGestureText="{DynamicResource LOCDTC.Generic.Menu.Keybinds.Open}" />
+                <Separator />
+                <MenuItem Header="{DynamicResource LOCDTC.Generic.Button.Exit}"
+                          Command="ApplicationCommands.Close"
+                          InputGestureText="{DynamicResource LOCDTC.Generic.Menu.Keybinds.Exit}" />
+            </MenuItem>
+
+            <MenuItem Header="{DynamicResource LOCDTC.Generic.Menu.View}">
+                <MenuItem Header="{DynamicResource LOCDTC.SchemeEditor.View.Tabbed}"
+                          IsCheckable="True"
+                          IsChecked="{Binding ActiveView,
+                            Converter={StaticResource EnumToBooleanConverter},
+                            ConverterParameter={x:Static vm:SchemeEditorViewLayout.Tabbed}}" />
+                <MenuItem Header="{DynamicResource LOCDTC.SchemeEditor.View.Horizontal}"
+                          IsCheckable="True"
+                          IsChecked="{Binding ActiveView,
+                            Converter={StaticResource EnumToBooleanConverter},
+                            ConverterParameter={x:Static vm:SchemeEditorViewLayout.Horizontal}}" />
+                <MenuItem Header="{DynamicResource LOCDTC.SchemeEditor.View.Vertical}"
+                          IsCheckable="True"
+                          IsChecked="{Binding ActiveView,
+                            Converter={StaticResource EnumToBooleanConverter},
+                            ConverterParameter={x:Static vm:SchemeEditorViewLayout.Vertical}}" />
+            </MenuItem>
+        </Menu>
+
+        <Grid Grid.Row="1" Margin="{StaticResource Layout.Spacing.Section}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Grid.Column="0">
+                <GroupBox.Header>
+                    <StackPanel Orientation="Horizontal"
+                                Margin="{StaticResource Layout.Padding.GroupBox}">
+                        <TextBlock Text="{DynamicResource LOCDTC.SchemeEditor.Section.General}"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </GroupBox.Header>
+
+                <Grid Margin="{StaticResource Layout.Padding.GroupBox}" IsSharedSizeScope="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="220" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition SharedSizeGroup="GeneralOptionsSize" />
+                        <RowDefinition SharedSizeGroup="GeneralOptionsSize" />
+                        <RowDefinition SharedSizeGroup="GeneralOptionsSize" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                               Text="{DynamicResource LOCDTC.SchemeEditor.Section.General.DisplayName}"
+                               Foreground="{DynamicResource TextBrush}"
+                               VerticalAlignment="Center"
+                               Margin="{StaticResource Layout.Spacing.Item}" />
+                    <TextBox Grid.Row="0" Grid.Column="1"
+                             Text="{Binding DisplayName}"
+                             Margin="{StaticResource Layout.Spacing.Item}" />
+                    <c:HelpIcon Grid.Row="0" Grid.Column="2"
+                                HelpToolTip="{DynamicResource LOCDTC.SchemeEditor.Section.General.DisplayName.Hint}"
+                                Margin="{StaticResource Layout.Spacing.Item}" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0"
+                               Text="{DynamicResource LOCDTC.SchemeEditor.Section.General.Version}"
+                               Foreground="{DynamicResource TextBrush}"
+                               VerticalAlignment="Center"
+                               Margin="{StaticResource Layout.Spacing.Item}" />
+                    <TextBox Grid.Row="1" Grid.Column="1"
+                             Text="{Binding Version}"
+                             Margin="{StaticResource Layout.Spacing.Item}" />
+                    <c:HelpIcon Grid.Row="1" Grid.Column="2"
+                                HelpToolTip="{DynamicResource LOCDTC.SchemeEditor.Section.General.Version.Hint}"
+                                Margin="{StaticResource Layout.Spacing.Item}" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0"
+                               Text="{DynamicResource LOCDTC.SchemeEditor.Section.General.Inherits}"
+                               Foreground="{DynamicResource TextBrush}"
+                               VerticalAlignment="Center"
+                               Margin="{StaticResource Layout.Spacing.Item}" />
+                    <TextBox Grid.Row="2" Grid.Column="1"
+                             Text="{Binding InheritsScheme}"
+                             Margin="{StaticResource Layout.Spacing.Item}" />
+                    <c:HelpIcon Grid.Row="2" Grid.Column="2"
+                                HelpToolTip="{DynamicResource LOCDTC.SchemeEditor.Section.General.Inherits.Hint}"
+                                Margin="{StaticResource Layout.Spacing.Item}" />
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Column="1" Margin="{StaticResource Layout.Spacing.Between}">
+                <GroupBox.Header>
+                    <Grid Margin="{StaticResource Layout.Padding.GroupBox}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   Text="{DynamicResource LOCDTC.SchemeEditor.Section.General.Authors}" />
+
+                        <c:HelpIcon
+                            Grid.Column="1" VerticalAlignment="Center"
+                            HelpToolTip="{DynamicResource LOCDTC.SchemeEditor.Section.General.Authors.Hint}" />
+                    </Grid>
+                </GroupBox.Header>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <rl:RankableToolbarHeader
+                        Grid.Row="0" VerticalAlignment="Center"
+                        Margin="{StaticResource Layout.Spacing.Item}"
+                        RemovingEnabled="True" EditingEnabled="True"
+                        AddCommand="{Binding AddAuthorCommand}"
+                        TargetSelector="{Binding ElementName=AuthorsListBody}">
+                    <rl:RankableToolbarHeader.AdditionalButtons>
+                        <TextBox Width="150" Margin="{StaticResource Layout.Spacing.BetweenTrailing}"
+                                 Text="{Binding AddAuthorInput, UpdateSourceTrigger=PropertyChanged}" />
+                    </rl:RankableToolbarHeader.AdditionalButtons>
+                </rl:RankableToolbarHeader>
+
+                <rl:RankableListBody Grid.Row="1" x:Name="AuthorsListBody" MaxHeight="100"
+                                     ItemsSource="{Binding Authors}"
+                                     Margin="{StaticResource Layout.Spacing.Item}" />
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Column="2" Margin="{StaticResource Layout.Spacing.Between}">
+                <GroupBox.Header>
+                    <StackPanel Orientation="Horizontal"
+                                Margin="{StaticResource Layout.Padding.GroupBox}">
+                        <TextBlock Text="{DynamicResource LOCDTC.SchemeEditor.Section.Actions}"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </GroupBox.Header>
+
+                <Grid Margin="{StaticResource Layout.Padding.GroupBox}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Button Grid.Row="0" Command="{Binding UpdateUiCommand}"
+                            Content="{DynamicResource LOCDTC.SchemeEditor.Section.Actions.UpdateUI}"
+                            Margin="{StaticResource Layout.Spacing.Item}" />
+                    <Button Grid.Row="1" Command="{Binding ResetUiCommand}"
+                            Content="{DynamicResource LOCDTC.SchemeEditor.Section.Actions.ResetUI}"
+                            Margin="{StaticResource Layout.Spacing.Item}" />
+                </Grid>
+            </GroupBox>
+        </Grid>
+
+        <TabControl Grid.Row="2" Visibility="{Binding IsTabbedView, Converter={StaticResource BoolToVis}}">
+            <TabItem Header="{DynamicResource LOCDTC.SchemeEditor.Filters.Title}">
+                <c:SchemeEditorList Values="{Binding Variables}"
+                                    Margin="{StaticResource Layout.Spacing.ItemBefore}" />
+            </TabItem>
+
+            <TabItem Header="{DynamicResource LOCDTC.SchemeEditor.Brushes.Title}">
+                <c:SchemeEditorList Values="{Binding Brushes}"
+                                    Margin="{StaticResource Layout.Spacing.ItemBefore}" />
+            </TabItem>
+        </TabControl>
+
+        <Grid Grid.Row="2" Visibility="{Binding IsHorizontalView,Converter={StaticResource BoolToVis}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="200" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" MinWidth="200" />
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Grid.Column="0" Margin="{StaticResource Layout.Spacing.Section}">
+                <GroupBox.Header>
+                    <StackPanel Orientation="Horizontal"
+                                Margin="{StaticResource Layout.Padding.GroupBox}">
+                        <TextBlock Text="{DynamicResource LOCDTC.SchemeEditor.Filters.Title}"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </GroupBox.Header>
+
+                <c:SchemeEditorList Values="{Binding Variables}"
+                                    Margin="{StaticResource Layout.Padding.GroupBox}" />
+            </GroupBox>
+
+            <GridSplitter Grid.Column="1"
+                          Width="5"
+                          Height="50"
+                          Margin="{StaticResource Layout.Margin.GridSplitter.Horizontal}"
+                          BorderBrush="Transparent"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Cursor="SizeWE" />
+
+            <GroupBox Grid.Column="2"
+                      Margin="{StaticResource Layout.Spacing.Section}">
+                <GroupBox.Header>
+                    <StackPanel Orientation="Horizontal"
+                                Margin="{StaticResource Layout.Padding.GroupBox}">
+                        <TextBlock Text="{DynamicResource LOCDTC.SchemeEditor.Brushes.Title}"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </GroupBox.Header>
+
+                <c:SchemeEditorList Values="{Binding Brushes}"
+                                    Margin="{StaticResource Layout.Padding.GroupBox}" />
+            </GroupBox>
+        </Grid>
+
+        <Grid Grid.Row="2" Visibility="{Binding IsVerticalView,Converter={StaticResource BoolToVis}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" MinHeight="150" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" MinHeight="150" />
+            </Grid.RowDefinitions>
+
+            <GroupBox Grid.Row="0">
+                <GroupBox.Header>
+                    <StackPanel Orientation="Horizontal"
+                                Margin="{StaticResource Layout.Padding.GroupBox}">
+                        <TextBlock Text="{DynamicResource LOCDTC.SchemeEditor.Filters.Title}"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </GroupBox.Header>
+
+                <c:SchemeEditorList Values="{Binding Variables}"
+                                    Margin="{StaticResource Layout.Padding.GroupBox}" />
+            </GroupBox>
+
+            <GridSplitter Grid.Row="1"
+                          Height="5"
+                          Width="50"
+                          Margin="{StaticResource Layout.Margin.GridSplitter.Vertical}"
+                          BorderBrush="Transparent"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Center"
+                          Cursor="SizeNS" />
+
+            <GroupBox Grid.Row="2" Margin="{StaticResource Layout.Spacing.Section}">
+                <GroupBox.Header>
+                    <StackPanel Orientation="Horizontal"
+                                Margin="{StaticResource Layout.Padding.GroupBox}">
+                        <TextBlock Text="{DynamicResource LOCDTC.SchemeEditor.Brushes.Title}"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </GroupBox.Header>
+
+                <c:SchemeEditorList Values="{Binding Brushes}"
+                                    Margin="{StaticResource Layout.Padding.GroupBox}" />
+            </GroupBox>
+        </Grid>
+    </Grid>
+</UserControl>

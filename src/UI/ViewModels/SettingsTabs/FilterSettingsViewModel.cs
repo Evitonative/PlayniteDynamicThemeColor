@@ -232,7 +232,7 @@ public class FilterSettingsViewModel : ObservableObject, ISettings {
         }
 
         Settings.EditFilterAfterAdding = viewModel.EditOnAdd;
-        if (viewModel.EditOnAdd) itemVm.EditFilter();
+        if (viewModel.EditOnAdd) itemVm.Edit();
     }
 
     private void ExecuteUpdateFilterEnabled(FilterStage stage) {
@@ -272,7 +272,9 @@ public class FilterItemViewModel(
         ? DisplayName
         : $"[{ResourceProvider.GetString("LOCDTC.Settings.Filters.Filter.Prefix.Disabled")}] {DisplayName}";
 
-    public void EditFilter() {
+    public bool CanEdit() => true;
+
+    public void Edit() {
         EnsureStronglyTypedSettings();
         object filterSettingsClone = FilterConfiguration.Settings != null ? CloneObject(FilterConfiguration.Settings) : null;
 

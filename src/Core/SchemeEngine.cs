@@ -138,7 +138,7 @@ public class SchemeEngine {
         }
     }
 
-    public void RefreshBrushes(bool forceUserColorPick = false) {
+    public void RefreshBrushes(bool forceUserColorPick = false, Guid? forceColorScheme = null) {
         string currentDesktopTheme = playniteApi.ApplicationSettings.DesktopTheme;
         string currentFullscreenTheme = playniteApi.ApplicationSettings.FullscreenTheme;
         bool fullscreenEnabled = playniteApi.ApplicationInfo.Mode == ApplicationMode.Fullscreen;
@@ -147,7 +147,7 @@ public class SchemeEngine {
         logger.Trace($"Refreshing brushes. Mode: {(fullscreenEnabled ? "Fullscreen" : "Desktop")}, " +
                      $"Active Theme: '{currentTheme}'");
 
-        Guid bestMatchingScheme = TryDiscoverBestScheme(currentTheme, fullscreenEnabled, forceUserColorPick);
+        Guid bestMatchingScheme = forceColorScheme ?? TryDiscoverBestScheme(currentTheme, fullscreenEnabled, forceUserColorPick);
         logger.Debug($"Best matching scheme resolved to: '{bestMatchingScheme}'");
 
         List<Guid> chain = [];
@@ -162,7 +162,7 @@ public class SchemeEngine {
 
         List<RegisteredColorScheme> candidates = [
             .. RegisteredSchemes.Values
-                .Where(s => s.Scheme.Themes.Any(supportedTheme =>
+                .Where(registeredScheme => registeredScheme.Scheme.Themes.Any(supportedTheme =>
                     currentTheme.IndexOf(supportedTheme.Name, StringComparison.OrdinalIgnoreCase) >= 0 &&
                     supportedTheme.Fullscreen == fullscreenEnabled)),
         ];

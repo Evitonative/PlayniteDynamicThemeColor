@@ -7,6 +7,17 @@
     <sys:String x:Key="LOCDTC.Generic.Button.Cancel">Cancel</sys:String>
     <sys:String x:Key="LOCDTC.Generic.Button.Select">Select</sys:String>
     <sys:String x:Key="LOCDTC.Generic.Button.Save">Save</sys:String>
+    <sys:String x:Key="LOCDTC.Generic.Button.SaveAs">Save As</sys:String>
+    <sys:String x:Key="LOCDTC.Generic.Button.Open">Open</sys:String>
+    <sys:String x:Key="LOCDTC.Generic.Button.Exit">Exit</sys:String>
+
+    <sys:String x:Key="LOCDTC.Generic.Menu.File">_File</sys:String>
+    <sys:String x:Key="LOCDTC.Generic.Menu.View">_View</sys:String>
+
+    <sys:String x:Key="LOCDTC.Generic.Menu.Keybinds.Save">Ctrl+S</sys:String>
+    <sys:String x:Key="LOCDTC.Generic.Menu.Keybinds.SaveAs">Ctrl+Shit+S</sys:String>
+    <sys:String x:Key="LOCDTC.Generic.Menu.Keybinds.Open">Ctrl+O</sys:String>
+    <sys:String x:Key="LOCDTC.Generic.Menu.Keybinds.Exit">Ctrl+Q</sys:String>
 
     <sys:String x:Key="LOCDTC.Generic.Icon.Reset">↺</sys:String>
     <sys:String x:Key="LOCDTC.Generic.Button.ResetAll">↺ Reset All</sys:String>
@@ -141,4 +152,40 @@
     <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Whitelist.Duplicate" xml:space="preserve">The game is already whitelisted. Do you want to unwhitelist it instead?&#x0a;&#x0a;If the game is not currently whitelisted for you, click yes and try whitelisting it again.</sys:String>
     <sys:String x:Key="LOCDTC.Context.Game.Option.SeedColor.Title">Override Game Color</sys:String>
     <sys:String x:Key="LOCDTC.Context.Game.Option.SeedColor.Duplicate" xml:space="preserve">The game already has its color overridden.&#x0a;&#x0a;Do you want to override the existing entry?</sys:String>
+
+    <!-- Scheme Editor -->
+    <sys:String x:Key="LOCDTC.SchemeEditor.Title">Scheme Editor</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.View.Tabbed">Tabbed</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.View.Horizontal">Horizontal</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.View.Vertical">Vertical</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Section.General">General Options</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Section.General.DisplayName">Display Name</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Section.General.DisplayName.Hint">This is the name show to the user for this scheme.</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Section.General.Authors">Authors</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Section.General.Authors.Hint">People that contributed to this scheme. Type name of an author in the text box and press plus.</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Section.General.Version">Version</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Section.General.Version.Hint">Version of this scheme.</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Section.General.Inherits">Inheriting From</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Section.General.Inherits.Hint">ID of the scheme this scheme should inherit from.</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Section.Actions">Quick Actions</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Section.Actions.UpdateUI">Update UI</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Section.Actions.ResetUI">Reset UI</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Filters.Title">Filters</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Brushes.Title">Brushes</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Column.Name">Name</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Column.Name.Empty">&lt;Name Not Set&gt;</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Column.Preview.Hint">Preview</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Column.Type">Type</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Column.Value">Value</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Column.Value.Hex.HexColor.Hint">Hex Color</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Column.Value.Material.Palette.Hint">Palette</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Column.Value.Material.Tone.Hint">Tone</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Column.Alpha">Alpha</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Validation.NameEmpty">Name cannot be empty.</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Validation.Alpha.TooLarge">Alpha cannot be greater than 100.</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Validation.Alpha.TooSmall">Alpha cannot be less than 0.</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Validation.Hex.Invalid">Hex color not in valid format of #FFGGBB.</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Validation.Material.IllegalType">Invalid palette selected.</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Validation.Material.Tone.TooLarge">Tone cannot be greater than 100.</sys:String>
+    <sys:String x:Key="LOCDTC.SchemeEditor.Validation.Material.Tone.TooSmall">Tone cannot be less than 0.</sys:String>
 </ResourceDictionary>

@@ -68,7 +68,7 @@
                         <rl:RankableToolbarHeader
                             Grid.Column="2" VerticalAlignment="Center"
                             Margin="{StaticResource Layout.Spacing.Between}"
-                            ListBody="{Binding ElementName=AssetPriorityListBody}" />
+                            TargetSelector="{Binding ElementName=AssetPriorityListBody}" />
                     </Grid>
                 </GroupBox.Header>
 
@@ -104,7 +104,7 @@
                     <TextBlock Grid.Row="0" Grid.Column="0"
                                Text="{DynamicResource LOCDTC.Settings.ExtractionFallback.Option.PaletteStyle}"
                                VerticalAlignment="Center"
-                               Margin="{StaticResource Layout.Spacing.Item}" />
+                               Margin="{StaticResource Layout.Spacing.Item}"/>
                     <ComboBox Grid.Row="0" Grid.Column="1"
                               ItemsSource="{Binding AvailableStyles}"
                               SelectedItem="{Binding Settings.PaletteStyle}"

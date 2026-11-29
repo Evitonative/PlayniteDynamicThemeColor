@@ -41,7 +41,7 @@ public class ColorScheme {
     public List<string> Author { get; set; }
 
     /// <summary>
-    /// Version of this theme.
+    /// Version of this scheme.
     /// </summary>
     [JsonProperty("version", Required = Required.Always)]
     public int Version { get; set; }
@@ -134,7 +134,7 @@ public class ColorScheme {
     [JsonConverter(typeof(ColorReferenceConverter<HexColor, TransparentColor, MaterialColor, VariableReference>))]
     public interface IColorReference {
         [JsonProperty("type", Required = Required.Always)]
-        ColorReferenceType Type { get; }
+        BrushType Type { get; }
 
         [JsonProperty("alpha")]
         [Range(0, 100, ErrorMessage = "Alpha must be between 0 and 100.")]
@@ -145,7 +145,7 @@ public class ColorScheme {
     /// HEX color
     /// </summary>
     public class HexColor : IColorReference {
-        public ColorReferenceType Type => ColorReferenceType.Hex;
+        public BrushType Type => BrushType.Hex;
         public int Alpha { get; set; } = defaultAlpha;
 
         [JsonProperty("value", Required = Required.Always)]
@@ -157,7 +157,7 @@ public class ColorScheme {
     /// Transparent Brush
     /// </summary>
     public class TransparentColor : IColorReference {
-        public ColorReferenceType Type => ColorReferenceType.Transparent;
+        public BrushType Type => BrushType.Transparent;
         [JsonIgnore]
         public int Alpha {
             get => 0;
@@ -169,7 +169,7 @@ public class ColorScheme {
     /// Material color
     /// </summary>
     public class MaterialColor : IColorReference {
-        public ColorReferenceType Type => ColorReferenceType.Material;
+        public BrushType Type => BrushType.Material;
         public int Alpha { get; set; } = defaultAlpha;
 
         /// <summary>
@@ -190,7 +190,7 @@ public class ColorScheme {
     /// Reference to a color variable
     /// </summary>
     public class VariableReference : IColorReference {
-        public ColorReferenceType Type => ColorReferenceType.Variable;
+        public BrushType Type => BrushType.Variable;
         public int Alpha { get; set; } = defaultAlpha;
 
         /// <summary>
@@ -265,14 +265,6 @@ public class ColorScheme {
         [EnumMember(Value = "Primary")] Primary,
         [EnumMember(Value = "Secondary")] Secondary,
         [EnumMember(Value = "Tertiary")] Tertiary,
-    }
-
-    [JsonConverter(typeof(StringEnumConverter))]
-    public enum ColorReferenceType {
-        [EnumMember(Value = "hex")] Hex,
-        [EnumMember(Value = "transparent")] Transparent,
-        [EnumMember(Value = "material")] Material,
-        [EnumMember(Value = "variable")] Variable,
     }
 
     private class ColorReferenceConverter<THex, TTransparent, TMaterial, TVariable> : JsonConverter

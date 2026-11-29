@@ -2,17 +2,20 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:resources="clr-namespace:DynamicThemeColor.UI.Resources"
                     mc:Ignorable="d">
     <ResourceDictionary.MergedDictionaries>
         <d:ResourceDictionary Source="pack://application:,,,/DynamicThemeColor;component/Localization/en_US.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
     <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    <resources:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
 
     <!-- Centralized Spacing & Padding -->
     <Thickness x:Key="Layout.Spacing.Root">15</Thickness>
     <Thickness x:Key="Layout.Spacing.Section">0,0,0,15</Thickness>
     <Thickness x:Key="Layout.Spacing.Item">0,0,0,8</Thickness>
+    <Thickness x:Key="Layout.Spacing.ItemBefore">0,8,0,0</Thickness>
     <Thickness x:Key="Layout.Spacing.ItemBetween">10,0,0,8</Thickness>
     <Thickness x:Key="Layout.Spacing.Between">10,0,0,0</Thickness>
     <Thickness x:Key="Layout.Spacing.BetweenTrailing">0,0,10,0</Thickness>
@@ -24,12 +27,15 @@
     <Thickness x:Key="Layout.Padding.Header">10,8,15,5</Thickness>
     <Thickness x:Key="Layout.Padding.Box">12</Thickness>
     <Thickness x:Key="Layout.Padding.Badge">6,2</Thickness>
+    <Thickness x:Key="Layout.Padding.TableRow">0,4,0,4</Thickness>
 
     <!-- Margins -->
     <Thickness x:Key="Layout.Margin.HeaderTitle">10,0,0,0</Thickness>
     <Thickness x:Key="Layout.Margin.HelpIcon">10,0,0,0</Thickness>
     <Thickness x:Key="Layout.Margin.RankableItem">2</Thickness>
     <Thickness x:Key="Layout.Margin.RankableButton">2,0</Thickness>
+    <Thickness x:Key="Layout.Margin.GridSplitter.Vertical">0,7,0,7</Thickness>
+    <Thickness x:Key="Layout.Margin.GridSplitter.Horizontal">7,0,7,0</Thickness>
 
     <!-- Border -->
     <Thickness x:Key="Layout.Border.Thickness">2</Thickness>

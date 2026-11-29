@@ -1,0 +1,149 @@
+<UserControl x:Class="DynamicThemeColor.UI.Components.SchemeEditorList"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:vm="clr-namespace:DynamicThemeColor.UI.ViewModels.SchemeEditor"
+             xmlns:rl="clr-namespace:DynamicThemeColor.UI.Components.RankableList"
+             mc:Ignorable="d"
+             d:DesignHeight="300" d:DesignWidth="300"
+             x:Name="Root">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary
+                    Source="pack://application:,,,/DynamicThemeColor;component/src/UI/Resources/SharedResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <rl:RankableToolbarHeader Grid.Row="0" TargetSelector="{Binding ElementName=VariablesListView}"
+                                  Margin="{StaticResource Layout.Spacing.Item}"
+                                  RemovingEnabled="True"
+                                  ReorderingEnabled="True"
+                                  AddCommand="{Binding AddVariableCommand, ElementName=Root}" />
+
+        <ListView Grid.Row="1" x:Name="VariablesListView"
+                  ItemsSource="{Binding Values, ElementName=Root}"
+                  HorizontalContentAlignment="Stretch"
+                  ScrollViewer.VerticalScrollBarVisibility="Auto"
+                  ScrollViewer.HorizontalScrollBarVisibility="Auto">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="{DynamicResource LOCDTC.SchemeEditor.Column.Name}"
+                                    Width="250">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding GuiName, UpdateSourceTrigger=PropertyChanged}"
+                                         HorizontalAlignment="Stretch"
+                                         Margin="{StaticResource Layout.Padding.TableRow}"
+                                         GotKeyboardFocus="UIElement_OnGotKeyboardFocus"
+                                         LostKeyboardFocus="UIElement_OnLostKeyboardFocus"
+                                         d:DataContext="{d:DesignInstance Type=vm:EditorBrushPropertyViewModel}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+                    <GridViewColumn Header="{DynamicResource LOCDTC.SchemeEditor.Column.Type}"
+                                    Width="120">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <ComboBox ItemsSource="{Binding AvailableTypes}"
+                                          SelectedItem="{Binding Type, UpdateSourceTrigger=PropertyChanged}"
+                                          HorizontalAlignment="Stretch"
+                                          Margin="{StaticResource Layout.Padding.TableRow}"
+                                          d:DataContext="{d:DesignInstance Type=vm:EditorBrushPropertyViewModel}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+                    <GridViewColumn Header="{DynamicResource LOCDTC.SchemeEditor.Column.Value}"
+                                    Width="260">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <ContentControl Content="{Binding Value}"
+                                                HorizontalAlignment="Stretch"
+                                                Margin="{StaticResource Layout.Padding.TableRow}"
+                                                d:DataContext="{d:DesignInstance Type=vm:EditorBrushPropertyViewModel}">
+                                    <ContentControl.Resources>
+                                        <DataTemplate DataType="{x:Type vm:HexColorEditorBrush}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="55" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <TextBox Grid.Column="0"
+                                                         Text="{Binding ColorHex, UpdateSourceTrigger=PropertyChanged}"
+                                                         ToolTip="{DynamicResource LOCDTC.SchemeEditor.Column.Value.Hex.HexColor.Hint}"
+                                                         VerticalAlignment="Center" />
+
+                                                <Button Grid.Column="1"
+                                                        Command="{Binding PickColorCommand}"
+                                                        Padding="0"
+                                                        Background="Transparent"
+                                                        BorderThickness="0"
+                                                        Cursor="Hand"
+                                                        Margin="{StaticResource Layout.Spacing.Between}"
+                                                        HorizontalContentAlignment="Stretch"
+                                                        VerticalContentAlignment="Stretch"
+                                                        HorizontalAlignment="Stretch"
+                                                        VerticalAlignment="Stretch">
+                                                    <Border
+                                                        CornerRadius="{DynamicResource ControlCornerRadius}"
+                                                        Background="{Binding ColorHex}"
+                                                        BorderBrush="{DynamicResource PanelSeparatorBrush}"
+                                                        BorderThickness="{DynamicResource ControlBorderThickness}" />
+                                                </Button>
+                                            </Grid>
+                                        </DataTemplate>
+
+                                        <DataTemplate DataType="{x:Type vm:MaterialEditorBrush}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="55" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <ComboBox Grid.Column="0"
+                                                          ItemsSource="{Binding MaterialPalettes}"
+                                                          SelectedItem="{Binding Palette, UpdateSourceTrigger=PropertyChanged}"
+                                                          ToolTip="{DynamicResource LOCDTC.SchemeEditor.Column.Value.Material.Palette.Hint}"
+                                                          VerticalAlignment="Center" />
+
+                                                <TextBox Grid.Column="1"
+                                                         Text="{Binding Tone, UpdateSourceTrigger=PropertyChanged}"
+                                                         ToolTip="{DynamicResource LOCDTC.SchemeEditor.Column.Value.Material.Tone.Hint}"
+                                                         Margin="{StaticResource Layout.Spacing.Between}"
+                                                         VerticalAlignment="Center" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ContentControl.Resources>
+                                </ContentControl>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+                    <GridViewColumn Header="{DynamicResource LOCDTC.SchemeEditor.Column.Alpha}"
+                                    Width="80">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding Alpha, UpdateSourceTrigger=PropertyChanged}"
+                                         Visibility="{Binding SupportsAlpha, Converter={StaticResource BoolToVis}}"
+                                         HorizontalAlignment="Stretch"
+                                         Margin="{StaticResource Layout.Padding.TableRow}"
+                                         d:DataContext="{d:DesignInstance Type=vm:EditorBrushPropertyViewModel}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</UserControl>

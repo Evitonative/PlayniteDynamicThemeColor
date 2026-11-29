@@ -52,7 +52,7 @@ public partial class Addon : GenericPlugin {
         ThemingEngine = new ThemingEngine(PlayniteApi, () => AddonSettings, () => SchemeEngine);
         SettingsView = new SettingsViewModel(this);
 
-        ThemingEngine.ApplyFallbackPalette();
+        ThemingEngine.UnapplyPalette();
     }
 
     public override ISettings GetSettings(bool firstRunSettings) {

@@ -1,8 +1,9 @@
 ﻿<rl:RankableComponentBase x:Class="DynamicThemeColor.UI.Components.RankableList.RankableToolbarHeader"
-                                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                                    xmlns:rl="clr-namespace:DynamicThemeColor.UI.Components.RankableList"
-                                    x:Name="Root">
+                          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                          xmlns:rl="clr-namespace:DynamicThemeColor.UI.Components.RankableList"
+                          xmlns:system="clr-namespace:System;assembly=mscorlib"
+                          x:Name="Root">
     <rl:RankableComponentBase.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -10,9 +11,7 @@
                     Source="pack://application:,,,/DynamicThemeColor;component/src/UI/Resources/SharedResources.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
-            <Style x:Key="ToolbarButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-                <Setter Property="Width" Value="36" />
-            </Style>
+            <system:Double x:Key="ToolbarButtonWidth">36</system:Double>
         </ResourceDictionary>
     </rl:RankableComponentBase.Resources>
 
@@ -27,7 +26,7 @@
         </Grid.ColumnDefinitions>
 
         <Button Grid.Column="0" Content="+"
-                Style="{StaticResource ToolbarButton}"
+                MinWidth="{StaticResource ToolbarButtonWidth}"
                 ToolTip="{DynamicResource LOCDTC.Generic.Button.AddItem.Hint}"
                 Margin="{StaticResource Layout.Spacing.BetweenTrailing}"
                 Visibility="{Binding AddingEnabled, ElementName=Root, Converter={StaticResource BoolToVis}}"
@@ -35,7 +34,7 @@
         </Button>
 
         <Button Grid.Column="1" Content="-"
-                Style="{StaticResource ToolbarButton}"
+                MinWidth="{StaticResource ToolbarButtonWidth}"
                 ToolTip="{DynamicResource LOCDTC.Generic.Button.RemoveItem.Hint}"
                 Foreground="{DynamicResource WarningBrush}"
                 Margin="{StaticResource Layout.Spacing.BetweenTrailing}"
@@ -43,7 +42,7 @@
                 Command="{Binding RemoveCommand, ElementName=Root}" />
 
         <Button Grid.Column="2" Content="🖉"
-                Style="{StaticResource ToolbarButton}"
+                MinWidth="{StaticResource ToolbarButtonWidth}"
                 ToolTip="{DynamicResource LOCDTC.Generic.Button.EditItem.Hint}"
                 Margin="{StaticResource Layout.Spacing.BetweenTrailing}"
                 Visibility="{Binding EditingEnabled, ElementName=Root, Converter={StaticResource BoolToVis}}"
@@ -51,29 +50,24 @@
 
         <ItemsControl Grid.Column="3"
                       ItemsSource="{Binding AdditionalButtons, ElementName=Root}"
+                      SourceUpdated="AdditionalButtons_Updated"
                       HorizontalAlignment="{Binding AdditionalButtonsAlignment, ElementName=Root}">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <StackPanel Orientation="Horizontal" />
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
-
-            <ItemsControl.ItemContainerStyle>
-                <Style TargetType="Button" BasedOn="{StaticResource ToolbarButton}">
-                    <Setter Property="Margin" Value="{StaticResource Layout.Spacing.BetweenTrailing}" />
-                </Style>
-            </ItemsControl.ItemContainerStyle>
         </ItemsControl>
 
         <Button Grid.Column="4" Content="▴"
-                Style="{StaticResource ToolbarButton}"
+                MinWidth="{StaticResource ToolbarButtonWidth}"
                 ToolTip="{DynamicResource LOCDTC.Settings.AssetPriority.MoveUp.Hint}"
                 Margin="{StaticResource Layout.Spacing.BetweenTrailing}"
                 Visibility="{Binding ReorderingEnabled, ElementName=Root, Converter={StaticResource BoolToVis}}"
                 Command="{Binding MoveUpCommand, ElementName=Root}" />
 
         <Button Grid.Column="5" Content="▾"
-                Style="{StaticResource ToolbarButton}"
+                MinWidth="{StaticResource ToolbarButtonWidth}"
                 ToolTip="{DynamicResource LOCDTC.Settings.AssetPriority.MoveDown.Hint}"
                 Visibility="{Binding ReorderingEnabled, ElementName=Root, Converter={StaticResource BoolToVis}}"
                 Command="{Binding MoveDownCommand, ElementName=Root}" />
