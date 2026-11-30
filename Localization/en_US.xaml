@@ -137,6 +137,9 @@
     <sys:String x:Key="LOCDTC.Dialog.FilterSettings.FilterOptions.Error.NoOptions">This filter does not offer any options for this stage.</sys:String>
     <sys:String x:Key="LOCDTC.Dialog.FilterSettings.FilterOptions.Option.Reset.Hint">Reset Option</sys:String>
 
+    <!-- Main Menu -->
+    <sys:String x:Key="LOCDTC.Context.Menu.Option.SchemeEditor.Open">Open Scheme Editor</sys:String>
+
     <!-- Context Menu -->
     <sys:String x:Key="LOCDTC.Context.Game.Option.CopyGameId">Copy Game ID</sys:String>
     <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Blacklist">Blacklist Game</sys:String>
@@ -151,7 +154,9 @@
     <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Blacklist.Duplicate" xml:space="preserve">The game is already blacklisted. Do you want to unblacklist it instead?&#x0a;&#x0a;If the game is not currently blacklisted for you, click yes and try blacklisting it again.</sys:String>
     <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Whitelist.Duplicate" xml:space="preserve">The game is already whitelisted. Do you want to unwhitelist it instead?&#x0a;&#x0a;If the game is not currently whitelisted for you, click yes and try whitelisting it again.</sys:String>
     <sys:String x:Key="LOCDTC.Context.Game.Option.SeedColor.Title">Override Game Color</sys:String>
-    <sys:String x:Key="LOCDTC.Context.Game.Option.SeedColor.Duplicate" xml:space="preserve">The game already has its color overridden.&#x0a;&#x0a;Do you want to override the existing entry?</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.SeedColor.Duplicate" xml:space="preserve">The game already has its color overridden.</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.SeedColor.Duplicate.Replace">Replace</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.SeedColor.Duplicate.Remove">Remove</sys:String>
 
     <!-- Scheme Editor -->
     <sys:String x:Key="LOCDTC.SchemeEditor.Title">Scheme Editor</sys:String>

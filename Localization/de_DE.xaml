@@ -140,5 +140,7 @@
     <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Blacklist.Duplicate.Pattern" xml:space="preserve">Das Spiel ist bereits geblacklistet. Möchtest du es stattdessen von der Blacklist entfernen?&#x0a;&#x0a;Wenn das Spiel für dich gerade nicht geblacklistet ist, klicke auf Ja und blackliste es erneut.</sys:String>
     <sys:String x:Key="LOCDTC.Context.Game.Option.Filtering.Whitelist.Duplicate.Pattern" xml:space="preserve">Das Spiel ist bereits gewhitelistet. Möchtest du es stattdessen von der Whitelist entfernen?&#x0a;&#x0a;Wenn das Spiel für dich gerade nicht gewhitelistet ist, klicke auf Ja und whiteliste es erneut.</sys:String>
     <sys:String x:Key="LOCDTC.Context.Game.Option.SeedColor.Title">Spielfarbe überschreiben</sys:String>
-    <sys:String x:Key="LOCDTC.Context.Game.Option.SeedColor.Duplicate" xml:space="preserve">Die Farbe des Spiels ist bereits überschrieben.&#x0a;&#x0a;Soll der bestehende Eintrag überschrieben werden?</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.SeedColor.Duplicate" xml:space="preserve">Die Farbe des Spiels ist bereits überschrieben.</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.SeedColor.Duplicate.Replace">Ersetzen</sys:String>
+    <sys:String x:Key="LOCDTC.Context.Game.Option.SeedColor.Duplicate.Remove">Entfernen</sys:String>
 </ResourceDictionary>
